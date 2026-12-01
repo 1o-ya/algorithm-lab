@@ -1,0 +1,31 @@
+{
+  "topic": "中規模・全面積ユニーク入力の性能退行を抑える分岐",
+  "hypothesis": "小規模入力は基準法へ戻し、中規模入力の先頭12点で面積重複がなければ基準法へ戻すと、全面積ユニーク未整列での退行を抑えつつ重複の多い大規模入力の改善を維持できる。",
+  "baseline": "frontier",
+  "prior_candidate": "frontier_adaptive",
+  "new_candidate": "frontier_guarded",
+  "guard": {"baseline_below_or_equal": 32, "sample_through": 1024, "prefix_length": 12},
+  "regression_limit": "1.10",
+  "oracle": "tests/test_frontier.py の総当たり判定とは別に、検証時に全ワークロードの結果を reference と照合",
+  "synthetic_seed": 20261201,
+  "synthetic_workloads": {
+    "sizes": [500, 2000],
+    "orders": ["high_dup_unsorted", "unique_sorted", "unique_shuffled", "unique_reverse"],
+    "high_dup_area_count": 32
+  },
+  "real_workloads": {
+    "source_sha256": "59fa0cccf057ba0e9929e2ccd9e26a17b3c701bf09d6f55ac3875a9fca203eeb",
+    "platforms": ["asap7", "sky130hd"],
+    "orders": ["archive_member_order", "area_sorted", "seeded_shuffle"]
+  },
+  "measurement": {
+    "warmup_rounds": 3,
+    "timed_rounds": 15,
+    "calls_per_round": 40,
+    "algorithm_order": "round_robin",
+    "summary": "median_ns"
+  },
+  "major_failures": ["any_oracle_mismatch", "any_workload_over_1.10_baseline"],
+  "independent_review": "実装担当と別のエージェントで実施。利用不可なら not_run と記録",
+  "market_demand": "unknown"
+}

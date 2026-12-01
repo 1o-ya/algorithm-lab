@@ -1,0 +1,27 @@
+{
+  "topic": "面積サンプル判定の退行を回避する長さ分岐",
+  "parent_run_id": "dc58d4c210ca467892c56b9931cc52a3",
+  "hypothesis": "N<=1024では基準法をそのまま使うと、N=500 unique_shuffledとsky130hdの退行を消せる。N>1024では旧adaptive法を保ち、重複の多い大規模入力の改善を残せる。",
+  "candidate": "frontier_size_guard",
+  "guard": {"baseline_below_or_equal": 1024},
+  "tradeoff": "N=500 high_dup_unsortedの高速化は放棄する",
+  "baseline": "frontier",
+  "prior_candidate": "frontier_adaptive",
+  "regression_limit": "1.10",
+  "synthetic_seed": 20261201,
+  "synthetic_workloads": {
+    "sizes": [500, 2000],
+    "orders": ["high_dup_unsorted", "unique_sorted", "unique_shuffled", "unique_reverse"],
+    "high_dup_area_count": 32
+  },
+  "real_workloads": {
+    "source_sha256": "59fa0cccf057ba0e9929e2ccd9e26a17b3c701bf09d6f55ac3875a9fca203eeb",
+    "platforms": ["asap7", "sky130hd"],
+    "orders": ["archive_member_order", "area_sorted", "seeded_shuffle"]
+  },
+  "measurement": {"warmup_rounds": 3, "timed_rounds": 15, "calls_per_round": 40,
+                  "algorithm_order": "round_robin", "summary": "median_ns"},
+  "major_failures": ["any_oracle_mismatch", "any_workload_over_1.10_baseline"],
+  "independent_review": "別エージェント。利用不可ならnot_run",
+  "market_demand": "unknown"
+}

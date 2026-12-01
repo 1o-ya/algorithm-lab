@@ -1,0 +1,1029 @@
+{
+  "topic": "長さ分岐によるパレート前線候補の追試",
+  "demand": "市場需要・採用・購入意思・売上はunknown。",
+  "hypothesis": "N<=1024は基準法、N>1024はadaptive法へ分岐する。",
+  "development": "事前固定した8合成条件と6公開EDA条件で基準・旧候補・長さ分岐を交替計測。各15回の中央値、各回40呼出、ウォームアップ3回。",
+  "attempts": [
+    {
+      "workload": "N=500 high_dup_unsorted",
+      "size": 500,
+      "measurements": [
+        {
+          "algorithm": "frontier",
+          "median_ns": 76262,
+          "samples_ns": [
+            85227,
+            76410,
+            78487,
+            77418,
+            76443,
+            76262,
+            71755,
+            71354,
+            71096,
+            71711,
+            72578,
+            79145,
+            79720,
+            74171,
+            75548
+          ],
+          "frontier_points": 3
+        },
+        {
+          "algorithm": "frontier_adaptive",
+          "median_ns": 30069,
+          "samples_ns": [
+            31438,
+            29870,
+            30069,
+            30960,
+            30091,
+            29372,
+            29112,
+            29890,
+            29242,
+            31908,
+            29020,
+            32832,
+            37870,
+            30051,
+            40610
+          ],
+          "frontier_points": 3
+        },
+        {
+          "algorithm": "frontier_size_guard",
+          "median_ns": 74932,
+          "samples_ns": [
+            79473,
+            90781,
+            74932,
+            71728,
+            72872,
+            70863,
+            71114,
+            79144,
+            78226,
+            72389,
+            95920,
+            74157,
+            76666,
+            73208,
+            77054
+          ],
+          "frontier_points": 3
+        }
+      ]
+    },
+    {
+      "workload": "N=500 unique_sorted",
+      "size": 500,
+      "measurements": [
+        {
+          "algorithm": "frontier",
+          "median_ns": 72841,
+          "samples_ns": [
+            71990,
+            71221,
+            90954,
+            72640,
+            76098,
+            75181,
+            70562,
+            79472,
+            79811,
+            70437,
+            72841,
+            70006,
+            71393,
+            75636,
+            75497
+          ],
+          "frontier_points": 500
+        },
+        {
+          "algorithm": "frontier_adaptive",
+          "median_ns": 54767,
+          "samples_ns": [
+            62235,
+            51281,
+            59458,
+            66861,
+            52115,
+            54577,
+            64604,
+            53204,
+            52581,
+            54767,
+            54207,
+            65455,
+            57762,
+            53858,
+            55976
+          ],
+          "frontier_points": 500
+        },
+        {
+          "algorithm": "frontier_size_guard",
+          "median_ns": 72722,
+          "samples_ns": [
+            68001,
+            68678,
+            67391,
+            74014,
+            72722,
+            75734,
+            78891,
+            72302,
+            73244,
+            73565,
+            77200,
+            70481,
+            72900,
+            68040,
+            71261
+          ],
+          "frontier_points": 500
+        }
+      ]
+    },
+    {
+      "workload": "N=500 unique_shuffled",
+      "size": 500,
+      "measurements": [
+        {
+          "algorithm": "frontier",
+          "median_ns": 73775,
+          "samples_ns": [
+            77165,
+            76487,
+            69143,
+            75826,
+            73053,
+            78562,
+            68287,
+            69068,
+            71320,
+            75802,
+            70778,
+            68934,
+            73775,
+            75871,
+            75266
+          ],
+          "frontier_points": 500
+        },
+        {
+          "algorithm": "frontier_adaptive",
+          "median_ns": 83581,
+          "samples_ns": [
+            82729,
+            90478,
+            82822,
+            87808,
+            81978,
+            86048,
+            83348,
+            83029,
+            83581,
+            82317,
+            80384,
+            85226,
+            85533,
+            86925,
+            88437
+          ],
+          "frontier_points": 500
+        },
+        {
+          "algorithm": "frontier_size_guard",
+          "median_ns": 70783,
+          "samples_ns": [
+            69773,
+            69001,
+            70601,
+            75630,
+            73416,
+            68405,
+            70783,
+            74268,
+            68600,
+            68082,
+            72726,
+            71947,
+            78300,
+            69326,
+            75718
+          ],
+          "frontier_points": 500
+        }
+      ]
+    },
+    {
+      "workload": "N=500 unique_reverse",
+      "size": 500,
+      "measurements": [
+        {
+          "algorithm": "frontier",
+          "median_ns": 68407,
+          "samples_ns": [
+            75935,
+            69146,
+            69060,
+            69487,
+            66414,
+            67150,
+            68322,
+            68795,
+            73530,
+            68407,
+            71466,
+            67733,
+            66422,
+            66417,
+            66439
+          ],
+          "frontier_points": 500
+        },
+        {
+          "algorithm": "frontier_adaptive",
+          "median_ns": 56457,
+          "samples_ns": [
+            59689,
+            56932,
+            55776,
+            56457,
+            55991,
+            54636,
+            58782,
+            54995,
+            57068,
+            55538,
+            57720,
+            57766,
+            54759,
+            55983,
+            56531
+          ],
+          "frontier_points": 500
+        },
+        {
+          "algorithm": "frontier_size_guard",
+          "median_ns": 68658,
+          "samples_ns": [
+            75067,
+            74273,
+            73611,
+            67068,
+            68773,
+            66493,
+            68100,
+            70254,
+            68079,
+            67990,
+            72697,
+            68658,
+            69273,
+            66338,
+            65634
+          ],
+          "frontier_points": 500
+        }
+      ]
+    },
+    {
+      "workload": "N=2000 high_dup_unsorted",
+      "size": 2000,
+      "measurements": [
+        {
+          "algorithm": "frontier",
+          "median_ns": 394009,
+          "samples_ns": [
+            393202,
+            395367,
+            390147,
+            392160,
+            392852,
+            388158,
+            392305,
+            410765,
+            397273,
+            394009,
+            395651,
+            390744,
+            417044,
+            408115,
+            396878
+          ],
+          "frontier_points": 2
+        },
+        {
+          "algorithm": "frontier_adaptive",
+          "median_ns": 110352,
+          "samples_ns": [
+            110362,
+            111900,
+            110352,
+            113351,
+            106105,
+            115229,
+            107566,
+            107429,
+            106945,
+            109307,
+            108837,
+            120129,
+            117202,
+            117766,
+            109383
+          ],
+          "frontier_points": 2
+        },
+        {
+          "algorithm": "frontier_size_guard",
+          "median_ns": 113803,
+          "samples_ns": [
+            106806,
+            109695,
+            116257,
+            110943,
+            108428,
+            117751,
+            108495,
+            114133,
+            116101,
+            112905,
+            107240,
+            117145,
+            115676,
+            118877,
+            113803
+          ],
+          "frontier_points": 2
+        }
+      ]
+    },
+    {
+      "workload": "N=2000 unique_sorted",
+      "size": 2000,
+      "measurements": [
+        {
+          "algorithm": "frontier",
+          "median_ns": 433805,
+          "samples_ns": [
+            354223,
+            508582,
+            460952,
+            391381,
+            406844,
+            1045420,
+            643942,
+            434458,
+            433805,
+            444844,
+            402925,
+            417385,
+            411630,
+            425848,
+            563909
+          ],
+          "frontier_points": 2000
+        },
+        {
+          "algorithm": "frontier_adaptive",
+          "median_ns": 232921,
+          "samples_ns": [
+            199244,
+            207210,
+            257497,
+            215912,
+            236415,
+            709655,
+            223380,
+            218258,
+            232921,
+            211347,
+            208556,
+            240808,
+            238193,
+            243451,
+            321050
+          ],
+          "frontier_points": 2000
+        },
+        {
+          "algorithm": "frontier_size_guard",
+          "median_ns": 231746,
+          "samples_ns": [
+            203343,
+            201543,
+            265029,
+            211187,
+            203996,
+            262418,
+            271752,
+            406362,
+            231746,
+            233769,
+            312130,
+            221164,
+            223200,
+            214232,
+            237783
+          ],
+          "frontier_points": 2000
+        }
+      ]
+    },
+    {
+      "workload": "N=2000 unique_shuffled",
+      "size": 2000,
+      "measurements": [
+        {
+          "algorithm": "frontier",
+          "median_ns": 481327,
+          "samples_ns": [
+            449746,
+            530230,
+            505043,
+            520618,
+            432786,
+            463197,
+            457673,
+            581297,
+            462386,
+            483020,
+            539125,
+            481327,
+            524926,
+            393962,
+            441834
+          ],
+          "frontier_points": 2000
+        },
+        {
+          "algorithm": "frontier_adaptive",
+          "median_ns": 474306,
+          "samples_ns": [
+            428181,
+            403540,
+            485377,
+            464000,
+            663314,
+            458334,
+            468100,
+            489681,
+            492346,
+            470741,
+            474306,
+            512089,
+            533237,
+            492941,
+            419385
+          ],
+          "frontier_points": 2000
+        },
+        {
+          "algorithm": "frontier_size_guard",
+          "median_ns": 498880,
+          "samples_ns": [
+            416487,
+            413316,
+            621975,
+            470923,
+            525950,
+            459561,
+            543361,
+            468234,
+            587834,
+            503534,
+            498880,
+            546889,
+            600689,
+            458989,
+            456266
+          ],
+          "frontier_points": 2000
+        }
+      ]
+    },
+    {
+      "workload": "N=2000 unique_reverse",
+      "size": 2000,
+      "measurements": [
+        {
+          "algorithm": "frontier",
+          "median_ns": 390628,
+          "samples_ns": [
+            415415,
+            668316,
+            630429,
+            433816,
+            421260,
+            424596,
+            390628,
+            394183,
+            377796,
+            383337,
+            366568,
+            366495,
+            368853,
+            373813,
+            389421
+          ],
+          "frontier_points": 2000
+        },
+        {
+          "algorithm": "frontier_adaptive",
+          "median_ns": 242139,
+          "samples_ns": [
+            242139,
+            265521,
+            431450,
+            261256,
+            389976,
+            236084,
+            267227,
+            240593,
+            240521,
+            266720,
+            236691,
+            231837,
+            237560,
+            272929,
+            233787
+          ],
+          "frontier_points": 2000
+        },
+        {
+          "algorithm": "frontier_size_guard",
+          "median_ns": 246797,
+          "samples_ns": [
+            284953,
+            246797,
+            339636,
+            237802,
+            301266,
+            285909,
+            250967,
+            250532,
+            238205,
+            241639,
+            244835,
+            236656,
+            231143,
+            248163,
+            245218
+          ],
+          "frontier_points": 2000
+        }
+      ]
+    },
+    {
+      "workload": "asap7 archive_member_order",
+      "size": 1382,
+      "measurements": [
+        {
+          "algorithm": "frontier",
+          "median_ns": 325783,
+          "samples_ns": [
+            259198,
+            264947,
+            254518,
+            328648,
+            265557,
+            272281,
+            297378,
+            330728,
+            332257,
+            325783,
+            305304,
+            336577,
+            349515,
+            351969,
+            335440
+          ],
+          "frontier_points": 2
+        },
+        {
+          "algorithm": "frontier_adaptive",
+          "median_ns": 107732,
+          "samples_ns": [
+            101393,
+            109250,
+            110965,
+            104873,
+            104566,
+            102498,
+            104684,
+            120450,
+            111672,
+            107732,
+            124980,
+            117263,
+            114258,
+            105690,
+            103515
+          ],
+          "frontier_points": 2
+        },
+        {
+          "algorithm": "frontier_size_guard",
+          "median_ns": 109448,
+          "samples_ns": [
+            102317,
+            102283,
+            101707,
+            108373,
+            111496,
+            102059,
+            142580,
+            104887,
+            109528,
+            118343,
+            106791,
+            111050,
+            142996,
+            114784,
+            109448
+          ],
+          "frontier_points": 2
+        }
+      ]
+    },
+    {
+      "workload": "asap7 area_sorted",
+      "size": 1382,
+      "measurements": [
+        {
+          "algorithm": "frontier",
+          "median_ns": 316869,
+          "samples_ns": [
+            284995,
+            323334,
+            326290,
+            316869,
+            316531,
+            318632,
+            311226,
+            345501,
+            315435,
+            319628,
+            311788,
+            294300,
+            297922,
+            327943,
+            357902
+          ],
+          "frontier_points": 2
+        },
+        {
+          "algorithm": "frontier_adaptive",
+          "median_ns": 99470,
+          "samples_ns": [
+            126716,
+            99470,
+            95958,
+            93277,
+            96695,
+            91119,
+            98144,
+            131051,
+            97983,
+            103163,
+            103058,
+            113459,
+            123971,
+            90765,
+            174410
+          ],
+          "frontier_points": 2
+        },
+        {
+          "algorithm": "frontier_size_guard",
+          "median_ns": 97509,
+          "samples_ns": [
+            92428,
+            93951,
+            96955,
+            134064,
+            97509,
+            95156,
+            89093,
+            98090,
+            102340,
+            92292,
+            112660,
+            124755,
+            88759,
+            98887,
+            114496
+          ],
+          "frontier_points": 2
+        }
+      ]
+    },
+    {
+      "workload": "asap7 seeded_shuffle",
+      "size": 1382,
+      "measurements": [
+        {
+          "algorithm": "frontier",
+          "median_ns": 305862,
+          "samples_ns": [
+            336327,
+            303521,
+            305862,
+            332822,
+            328085,
+            337000,
+            319452,
+            327165,
+            299540,
+            326352,
+            280766,
+            276765,
+            266112,
+            256231,
+            259014
+          ],
+          "frontier_points": 2
+        },
+        {
+          "algorithm": "frontier_adaptive",
+          "median_ns": 112532,
+          "samples_ns": [
+            103211,
+            199704,
+            109795,
+            115838,
+            128977,
+            112532,
+            108692,
+            120567,
+            114668,
+            115741,
+            102271,
+            105579,
+            130107,
+            104192,
+            103621
+          ],
+          "frontier_points": 2
+        },
+        {
+          "algorithm": "frontier_size_guard",
+          "median_ns": 110505,
+          "samples_ns": [
+            107068,
+            104510,
+            108258,
+            144829,
+            108786,
+            110505,
+            113930,
+            127797,
+            118854,
+            111738,
+            107317,
+            109170,
+            113394,
+            113501,
+            103943
+          ],
+          "frontier_points": 2
+        }
+      ]
+    },
+    {
+      "workload": "sky130hd archive_member_order",
+      "size": 463,
+      "measurements": [
+        {
+          "algorithm": "frontier",
+          "median_ns": 55723,
+          "samples_ns": [
+            58281,
+            54240,
+            58677,
+            55421,
+            55526,
+            55195,
+            54404,
+            54421,
+            56932,
+            66848,
+            59477,
+            56961,
+            55723,
+            54780,
+            56191
+          ],
+          "frontier_points": 7
+        },
+        {
+          "algorithm": "frontier_adaptive",
+          "median_ns": 73193,
+          "samples_ns": [
+            73193,
+            71614,
+            71425,
+            71516,
+            78330,
+            71783,
+            71894,
+            74540,
+            72110,
+            79081,
+            75670,
+            76022,
+            71664,
+            95479,
+            75417
+          ],
+          "frontier_points": 7
+        },
+        {
+          "algorithm": "frontier_size_guard",
+          "median_ns": 56603,
+          "samples_ns": [
+            56237,
+            54906,
+            56682,
+            54734,
+            66309,
+            54240,
+            55913,
+            54426,
+            56693,
+            90572,
+            57456,
+            62322,
+            56603,
+            63787,
+            55706
+          ],
+          "frontier_points": 7
+        }
+      ]
+    },
+    {
+      "workload": "sky130hd area_sorted",
+      "size": 463,
+      "measurements": [
+        {
+          "algorithm": "frontier",
+          "median_ns": 58602,
+          "samples_ns": [
+            90039,
+            55026,
+            71808,
+            56961,
+            63357,
+            55871,
+            56351,
+            56152,
+            57297,
+            73781,
+            58602,
+            60505,
+            69942,
+            83584,
+            54835
+          ],
+          "frontier_points": 7
+        },
+        {
+          "algorithm": "frontier_adaptive",
+          "median_ns": 54252,
+          "samples_ns": [
+            80113,
+            55018,
+            54252,
+            54994,
+            50486,
+            51715,
+            51237,
+            63310,
+            51759,
+            56458,
+            51548,
+            88154,
+            57563,
+            52905,
+            53947
+          ],
+          "frontier_points": 7
+        },
+        {
+          "algorithm": "frontier_size_guard",
+          "median_ns": 57253,
+          "samples_ns": [
+            62923,
+            60738,
+            68550,
+            57253,
+            80506,
+            55197,
+            71751,
+            55881,
+            57267,
+            56069,
+            55700,
+            55969,
+            56240,
+            56248,
+            59469
+          ],
+          "frontier_points": 7
+        }
+      ]
+    },
+    {
+      "workload": "sky130hd seeded_shuffle",
+      "size": 463,
+      "measurements": [
+        {
+          "algorithm": "frontier",
+          "median_ns": 56207,
+          "samples_ns": [
+            56144,
+            57262,
+            56207,
+            63523,
+            62520,
+            60440,
+            55437,
+            54067,
+            55333,
+            54597,
+            56139,
+            61789,
+            56065,
+            85958,
+            57041
+          ],
+          "frontier_points": 7
+        },
+        {
+          "algorithm": "frontier_adaptive",
+          "median_ns": 74681,
+          "samples_ns": [
+            77739,
+            75188,
+            79861,
+            73928,
+            71321,
+            79833,
+            71915,
+            84767,
+            73567,
+            83935,
+            74681,
+            82714,
+            70725,
+            70819,
+            73979
+          ],
+          "frontier_points": 7
+        },
+        {
+          "algorithm": "frontier_size_guard",
+          "median_ns": 56013,
+          "samples_ns": [
+            66420,
+            55906,
+            55431,
+            56013,
+            55581,
+            59585,
+            54714,
+            62356,
+            55166,
+            63811,
+            56156,
+            55877,
+            56117,
+            55940,
+            70272
+          ],
+          "frontier_points": 7
+        }
+      ]
+    }
+  ],
+  "review": "独立AI評価はnot_run。全条件の正解は別実装の総当たりオラクルで照合。",
+  "limitations": "ローカルPython計時。N<=1024の重複面積で得た速度改善は放棄。EDA実ワークフロー性能は未確認。",
+  "decision": "事前14条件で退行上限を満たしたが、独立評価前のため再利用候補は保留。",
+  "score": null,
+  "publish_candidate": false,
+  "regression_failures": [],
+  "parent_run_id": "dc58d4c210ca467892c56b9931cc52a3",
+  "contract": "experiments/size_guard_contract_2026-12-01.json",
+  "source": {
+    "url": "https://raw.githubusercontent.com/ieee-ceda-datc/datc-rdf-Metrics4ML/86a603b558d5aeb4ce80788aadd5fc5723ad81f4/experiments/asap7_sky130hd__ibex_core__util_versus_place_density_v2.1.2/metrics/metrics.tar.gz",
+    "sha256": "59fa0cccf057ba0e9929e2ccd9e26a17b3c701bf09d6f55ac3875a9fca203eeb",
+    "license": "BSD-3-Clause"
+  }
+}
