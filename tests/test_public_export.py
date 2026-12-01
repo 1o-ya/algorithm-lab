@@ -43,6 +43,30 @@ class PublicExportTests(unittest.TestCase):
             export_snapshot(self.source, self.target)
         self.assertFalse(self.target.exists())
 
+    def test_existing_checkout_rejects_stale_file_before_copying(self) -> None:
+        export_snapshot(self.source, self.target)
+        stale = self.target / "old-report.md"
+        stale.write_text("old", encoding="utf-8")
+        (self.source / "README.md").write_text("new", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "許可リスト外"):
+            export_snapshot(self.source, self.target)
+        self.assertNotEqual((self.target / "README.md").read_text(), "new")
+
+    def test_existing_checkout_rejects_symlink(self) -> None:
+        export_snapshot(self.source, self.target)
+        (self.target / "reports/link.md").symlink_to(self.source / "reports/result.md")
+        with self.assertRaisesRegex(ValueError, "想定外"):
+            export_snapshot(self.source, self.target)
+
+    def test_existing_checkout_can_update_allowed_files(self) -> None:
+        export_snapshot(self.source, self.target)
+        cache = self.target / "__pycache__"
+        cache.mkdir(parents=True)
+        (cache / "test.cpython-313.pyc").write_bytes(b"bytecode")
+        (self.source / "README.md").write_text("updated", encoding="utf-8")
+        export_snapshot(self.source, self.target)
+        self.assertEqual((self.target / "README.md").read_text(), "updated")
+
 
 if __name__ == "__main__":
     unittest.main()

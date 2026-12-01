@@ -58,6 +58,8 @@ def checked_publication(run_id: str, record: dict[str, object]) -> str:
                if item.channel == "github" and item.report_sha256 == digest]
     if len(matches) != 1:
         raise ValueError("検証済みGitHub公開記録がありません")
+    if matches[0].published_sha256 != publication.verify_github_report(matches[0].url):
+        raise ValueError("GitHub公開本文のハッシュが台帳と一致しません")
     return matches[0].url
 
 
@@ -76,7 +78,8 @@ def validate_status(record: dict[str, object]) -> None:
         raise ValueError("需要の状態が確認できません")
 
 
-def render_drafts(record: dict[str, object], url: str) -> str:
+def render_drafts(record: dict[str, object], url: str,
+                  x_url: str | None = None, note_url: str | None = None) -> str:
     validate_status(record)
     asap = platform_result(record, "asap7")
     sky = platform_result(record, "sky130hd")
@@ -86,8 +89,10 @@ def render_drafts(record: dict[str, object], url: str) -> str:
               "独立AI評価・採用・売上は未確認。条件とコード: " + url)
     if len(x_post) > 280:
         raise ValueError("X原稿が280文字を超えています")
+    x_heading = f"## X（公開済み: {x_url}）" if x_url else "## X（未投稿）"
+    note_heading = f"## note（公開済み: {note_url}）" if note_url else "## note（未投稿）"
     return "\n".join([
-        "# SNS原稿（未投稿）", "", "## X", "", x_post, "", "## note", "",
+        "# SNS原稿と公開記録", "", x_heading, "", x_post, "", note_heading, "",
         "# EDA実測値でパレート前線候補を追試した結果", "",
         "面積と周期で設計候補を絞る処理を、公開EDA測定値で追試しました。"
         "合成データでの技術点は、実務上の採用や需要を示しません。", "",
@@ -112,7 +117,8 @@ def build_drafts(run_id: str, record_path: Path, output_path: Path) -> None:
     if not isinstance(record, dict):
         raise ValueError("実験JSONはオブジェクトである必要があります")
     url = checked_publication(run_id, record)
-    draft = render_drafts(record, url)
+    channels = {item.channel: item.url for item in publication.list_publications(run_id)}
+    draft = render_drafts(record, url, channels.get("x"), channels.get("note"))
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(draft, encoding="utf-8")
 

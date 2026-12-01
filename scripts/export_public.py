@@ -41,9 +41,34 @@ def checked_content(path: Path) -> bytes:
     return content
 
 
+def check_target(target: Path, names: set[Path]) -> None:
+    if target.is_symlink():
+        raise ValueError("公開先がシンボリックリンクです")
+    if not target.exists():
+        return
+    allowed = names | {Path("PUBLICATION_MANIFEST.json")}
+    directories = {parent for name in allowed for parent in name.parents}
+    for path in target.rglob("*"):
+        relative = path.relative_to(target)
+        if relative.parts[0] == ".git":
+            continue
+        if path.is_symlink():
+            raise ValueError(f"公開先に想定外の項目: {relative}")
+        if "__pycache__" in relative.parts:
+            if path.is_dir() and path.name == "__pycache__":
+                continue
+            if path.is_file() and path.suffix == ".pyc" and path.parent.name == "__pycache__":
+                continue
+        if path.is_dir() and relative not in directories:
+            raise ValueError(f"公開先に想定外の項目: {relative}")
+        if path.is_file() and relative not in allowed:
+            raise ValueError(f"公開先に許可リスト外のファイル: {relative}")
+
+
 def export_snapshot(source: Path, target: Path) -> dict[str, str]:
     files = allowed_files(source)
     checked = {path: checked_content(path) for path in files}
+    check_target(target, {path.relative_to(source) for path in files})
     manifest: dict[str, str] = {}
     for path, content in checked.items():
         relative = path.relative_to(source)
