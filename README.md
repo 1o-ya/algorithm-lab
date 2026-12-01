@@ -16,11 +16,13 @@
 - `python3 -m unittest discover -s tests -v` で公開候補ゲートとデータ抽出を検証
 - `python3 scripts/export_public.py /path/to/clean-checkout` で許可した研究ファイルだけを公開用Gitにコピー
 - `python3 publication.py list [RUN_ID]` で実際に公開したURLを確認
+- `python3 -m scripts.build_social_drafts 62f941c9266e4f3aad1b94daa6533c4e experiments/metrics4ml_validation.json draft.md` で、この追試の未投稿原稿を生成
 
 登録JSONには topic、demand、hypothesis、development、attempts、review、limitations、decision、score を含めます。score は0〜100の整数または未採点ならnull。需要の根拠はURLと観測内容、試行は方式別の実測と判断を記録してください。点数は技術評価です。採用や課金の可能性は記録に根拠を添えます。
 
 SQLiteの各行には実行日時、報告書、構造化データ、候補コードとそのSHA-256が残ります。`export` は `publish_candidate: true` の明示、75点以上、保存点数・コードハッシュの一致、後続実験による保留がないことを確認します。出力はローカルの公開準備用であり、外部公開ではありません。著作物の出所・ライセンス、独立評価、公開先を別途確認してください。SQLite本体は内部用です。
 公開用Gitには内部DBを含めません。クローン上で `python3 lab.py pilot` を実行すると、独立したローカルDBを作成できます。実際の公開URLは内部DBで `python3 publication.py record RUN_ID github|x|note HTTPS_URL` と記録します。
+原稿生成は内部SQLiteの実験記録とGitHub公開記録が一致する場合だけ実行します。公開用Gitのクローンには内部SQLiteがないため、原稿生成は内部作業環境で行ってください。
 
 ## 2026-12-01の実測値追試
 

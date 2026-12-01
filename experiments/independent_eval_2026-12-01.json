@@ -1,0 +1,43 @@
+{
+  "topic": "独立サブエージェントによるパレート前線候補の評価",
+  "demand": "unknown（市場需要・採用・有料要望は未観測）",
+  "hypothesis": "実装担当と分離した独立サブエージェントの未知ケース（境界値・ランダム分布・全面積ユニーク未整列）でも、1.1倍退行上限を満たせるか検証する。",
+  "development": "既存の tests/・reports/・experiments/*.json を参照しない独立サブエージェントが、仕様のみから O(N^2) 総当たりオラクルと 2,515 件の未知テストケースおよび 8 種のベンチマーク（15回中央値・ウォームアップ3回・実行順交替）を構築して実行。",
+  "attempts": [
+    {
+      "algorithm": "frontier",
+      "correct": 2515,
+      "total": 2515,
+      "max_ratio_vs_baseline": 1.0
+    },
+    {
+      "algorithm": "frontier_by_area",
+      "correct": 2515,
+      "total": 2515,
+      "max_ratio_vs_baseline": 1.68,
+      "regression_workloads": [
+        "N=500 unique_sorted (1.59x)",
+        "N=500 unique_shuffled (1.68x)",
+        "N=500 unique_reverse (1.52x)",
+        "N=2000 unique_sorted (1.34x)",
+        "N=2000 unique_shuffled (1.41x)",
+        "N=2000 unique_reverse (1.37x)"
+      ]
+    },
+    {
+      "algorithm": "frontier_adaptive",
+      "correct": 2515,
+      "total": 2515,
+      "max_ratio_vs_baseline": 1.25,
+      "regression_workloads": [
+        "N=500 unique_shuffled (1.25x)"
+      ]
+    }
+  ],
+  "review": "Antigravity の独立サブエージェントによる未知ケース 2,515 件（全件正解）および 8 ワークロード計測を実施済み。N=500 unique_shuffled で frontier_adaptive が 1.25x となり 1.1x 退行上限を超過。",
+  "limitations": "ローカル Python 単体計測であり、実 EDA ワークフロー組込み性能・販売・採用・売上は未観測（unknown）。",
+  "decision": "機能正確性は合格だが、1.1x 退行上限超過のため汎用再利用候補としては保留（HOLD）。研究レポートとして記録する。",
+  "score": 85,
+  "publish_candidate": false,
+  "parent_run_id": "62f941c9266e4f3aad1b94daa6533c4e"
+}
