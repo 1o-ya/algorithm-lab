@@ -14,6 +14,9 @@
   "experiments/size_guard_replay_2026-12-01.json": "a1ae1c5a56a4f689d7feaf2060c04ee8084f3cea2c154004354724f4bcf47870",
   "experiments/size_guard_validation.py": "a659f98b70dad1f05d9bb1465a83561abd9da52e19df87d6fd5bb5c04bad610d",
   "experiments/size_guard_validation_2026-12-01.json": "ae47ecc1450f66e09ae33b0016adfa35745dd4f7e8f0ac76552174570022ba8c",
+  "experiments/timing_diagnostic.py": "ffe4365cf2aa2f7efee8efb58f0ce600a1f249bae9b6326f670434c926e99ca2",
+  "experiments/timing_diagnostic_2026-12-01.json": "37dafdabe29c993ffad33b93bd1f046481780975e40e561a04d6df8e463f4efe",
+  "experiments/timing_diagnostic_contract_2026-12-01.json": "de6790f05e07d128cb455cdde08ac3d5a08045fedf37423ed5d53e61a5e8c7f3",
   "experiments/unique_guard_contract_2026-12-01.json": "2a1b7766eea69b4b20632e6856646898943179f772f956945973c5e1a6214de5",
   "experiments/unique_guard_validation.py": "314d126ddf67ddee2a98343add01d385486f88683f6003a3c1f016e99a34fa01",
   "experiments/unique_guard_validation_2026-12-01.json": "8a678d371cdceb1ebcb42406817ff41b4e287cf8468c53482d5c6c55bd224f72",
@@ -23,6 +26,7 @@
   "reports/independent-eval-2026-12-01.md": "6dd90e56a348c000c9b7917935f3855ad81f53afd76c3120c039c04cd26538f1",
   "reports/size-guard-replay-2026-12-01.md": "1697707ff0690c78b82d3d22662bd14981c9c1db374653fc237cb4e450caaebb",
   "reports/size-guard-validation-2026-12-01.md": "26edc0e5316d315bfc9a69b2f801ab41f62e9a38edf3e90a2d4f61527114c960",
+  "reports/timing-diagnostic-2026-12-01.md": "b5a8bf7abd2aa11a888289028d8d172e38dc78b503864919b9da97ac0a229b5b",
   "reports/unique-guard-validation-2026-12-01.md": "e2b369058cef799fee1d5bfcb87656b86fbb5038123a3baed3487cda65bbfb17",
   "scripts/build_social_drafts.py": "44a925d478d7b7f5f2a26e5319693137e8d7e3a4f5824a1ad285385227c0ed7f",
   "scripts/export_public.py": "51db16da363fa3183da99a1f1e30b48607bd902b2cdf858b246ebe23b88a7366",
@@ -33,5 +37,6 @@
   "tests/test_publication.py": "1f2a10f1cda1636b6de9a45d76360377a5a5593ce9eabd2be1d554db3274dba4",
   "tests/test_size_guard_validation.py": "97ed3a6ee445dade590ea17d71d75ced97c10cade33ad7b3b11fa35981ddc18f",
   "tests/test_social_drafts.py": "8b54696042c3f486fc61aba84d819fd7a821c8b1f5486c30ccd581e21856e2a5",
+  "tests/test_timing_diagnostic.py": "910199e3dfdb99d04420c04f5500127ff7b5e6e24ad589ce067895137d1bea6b",
   "tests/test_unique_guard_validation.py": "e465b56033c6528be9356bb7229af4e5846afcb388f9cc4b45839d812a140f40"
 }

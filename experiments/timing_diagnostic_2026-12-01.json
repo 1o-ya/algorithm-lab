@@ -1,0 +1,6816 @@
+{
+  "topic": "長さ分岐の再計測で生じた計時差の診断",
+  "demand": "市場需要・採用・購入意思・売上はunknown。",
+  "hypothesis": "同じ回の対計時では、方式ごとの中央値を別々に割った値より退行比が安定する可能性がある。壁時計とCPU時間の差を併記するが、差だけで原因を断定しない",
+  "development": "凍結した合成2条件を3つの新規プロセスで対計時。各方式3回ウォームアップ、30対×40呼出。AB/BAを交替し、壁時計・CPU時間・GC計数を全件保存。",
+  "attempts": [
+    {
+      "process_index": 0,
+      "pid": 25313,
+      "environment": {
+        "python": "3.13.3",
+        "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+        "machine": "arm64",
+        "gc_enabled": true
+      },
+      "attempts": [
+        {
+          "workload": "N=500 unique_reverse",
+          "size": 500,
+          "points_json_sha256": "ee5875e80b363f498e12228caaab988a3f07b872e8367b22a3efaf79927acacf",
+          "oracle_frontier_points": 500,
+          "pairs": [
+            {
+              "pair_index": 0,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 2801750,
+                  "cpu_ns": 2800000,
+                  "gc_before": [
+                    1028,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1029,
+                    2,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 3268458,
+                  "cpu_ns": 3149000,
+                  "gc_before": [
+                    1030,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1031,
+                    2,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 1,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 2660167,
+                  "cpu_ns": 2660000,
+                  "gc_before": [
+                    1033,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1034,
+                    2,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 2635125,
+                  "cpu_ns": 2635000,
+                  "gc_before": [
+                    1035,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1036,
+                    2,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 2,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 2619958,
+                  "cpu_ns": 2619000,
+                  "gc_before": [
+                    1038,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1039,
+                    2,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 2670625,
+                  "cpu_ns": 2670000,
+                  "gc_before": [
+                    1040,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1041,
+                    2,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 3,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 2746417,
+                  "cpu_ns": 2723000,
+                  "gc_before": [
+                    1043,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1044,
+                    2,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 2948208,
+                  "cpu_ns": 2848000,
+                  "gc_before": [
+                    1045,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1046,
+                    2,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 4,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 2644083,
+                  "cpu_ns": 2640000,
+                  "gc_before": [
+                    1048,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1049,
+                    2,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 2683834,
+                  "cpu_ns": 2683000,
+                  "gc_before": [
+                    1050,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1051,
+                    2,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 5,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 2652542,
+                  "cpu_ns": 2652000,
+                  "gc_before": [
+                    1053,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1054,
+                    2,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 2652292,
+                  "cpu_ns": 2651000,
+                  "gc_before": [
+                    1055,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1056,
+                    2,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 6,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 2623708,
+                  "cpu_ns": 2623000,
+                  "gc_before": [
+                    1058,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1059,
+                    2,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 3241083,
+                  "cpu_ns": 2935000,
+                  "gc_before": [
+                    1060,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1061,
+                    2,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 7,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 2709042,
+                  "cpu_ns": 2708000,
+                  "gc_before": [
+                    1066,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1067,
+                    2,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 2738000,
+                  "cpu_ns": 2738000,
+                  "gc_before": [
+                    1069,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1070,
+                    2,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 8,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 2684042,
+                  "cpu_ns": 2684000,
+                  "gc_before": [
+                    1075,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1076,
+                    2,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 2707625,
+                  "cpu_ns": 2706000,
+                  "gc_before": [
+                    1078,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1079,
+                    2,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 9,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 2658542,
+                  "cpu_ns": 2657000,
+                  "gc_before": [
+                    1084,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1085,
+                    2,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 3347291,
+                  "cpu_ns": 2888000,
+                  "gc_before": [
+                    1087,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1088,
+                    2,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 10,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 2787792,
+                  "cpu_ns": 2787000,
+                  "gc_before": [
+                    1093,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1094,
+                    2,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 2705417,
+                  "cpu_ns": 2705000,
+                  "gc_before": [
+                    1096,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1097,
+                    2,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 11,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 2622333,
+                  "cpu_ns": 2622000,
+                  "gc_before": [
+                    1102,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1103,
+                    2,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 2705750,
+                  "cpu_ns": 2706000,
+                  "gc_before": [
+                    1105,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1106,
+                    2,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 12,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 2680542,
+                  "cpu_ns": 2679000,
+                  "gc_before": [
+                    1111,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1112,
+                    2,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 3055458,
+                  "cpu_ns": 2973000,
+                  "gc_before": [
+                    1114,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1115,
+                    2,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 13,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 2728208,
+                  "cpu_ns": 2728000,
+                  "gc_before": [
+                    1120,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1121,
+                    2,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 2718292,
+                  "cpu_ns": 2718000,
+                  "gc_before": [
+                    1123,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1124,
+                    2,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 14,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 2656084,
+                  "cpu_ns": 2656000,
+                  "gc_before": [
+                    1129,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1130,
+                    2,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 2663625,
+                  "cpu_ns": 2663000,
+                  "gc_before": [
+                    1132,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1133,
+                    2,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 15,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 2747167,
+                  "cpu_ns": 2747000,
+                  "gc_before": [
+                    1138,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1139,
+                    2,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 3114875,
+                  "cpu_ns": 2997000,
+                  "gc_before": [
+                    1141,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1142,
+                    2,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 16,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 2708708,
+                  "cpu_ns": 2708000,
+                  "gc_before": [
+                    1147,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1148,
+                    2,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 2649667,
+                  "cpu_ns": 2650000,
+                  "gc_before": [
+                    1150,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1151,
+                    2,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 17,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 2661875,
+                  "cpu_ns": 2661000,
+                  "gc_before": [
+                    1156,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1157,
+                    2,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 2765542,
+                  "cpu_ns": 2766000,
+                  "gc_before": [
+                    1159,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1160,
+                    2,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 18,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 2670792,
+                  "cpu_ns": 2671000,
+                  "gc_before": [
+                    1165,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1166,
+                    2,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 3202125,
+                  "cpu_ns": 2962000,
+                  "gc_before": [
+                    1168,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1169,
+                    2,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 19,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 2732250,
+                  "cpu_ns": 2729000,
+                  "gc_before": [
+                    1174,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1175,
+                    2,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 2666916,
+                  "cpu_ns": 2666000,
+                  "gc_before": [
+                    1177,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1178,
+                    2,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 20,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 2664084,
+                  "cpu_ns": 2663000,
+                  "gc_before": [
+                    1183,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1184,
+                    2,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 2651542,
+                  "cpu_ns": 2651000,
+                  "gc_before": [
+                    1186,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1187,
+                    2,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 21,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 2663959,
+                  "cpu_ns": 2663000,
+                  "gc_before": [
+                    1192,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1193,
+                    2,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 3418667,
+                  "cpu_ns": 2885000,
+                  "gc_before": [
+                    1195,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1196,
+                    2,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 22,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 2666125,
+                  "cpu_ns": 2663000,
+                  "gc_before": [
+                    1201,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1202,
+                    2,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 2682625,
+                  "cpu_ns": 2681000,
+                  "gc_before": [
+                    1204,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1205,
+                    2,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 23,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 2636208,
+                  "cpu_ns": 2636000,
+                  "gc_before": [
+                    1210,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1211,
+                    2,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 2682417,
+                  "cpu_ns": 2682000,
+                  "gc_before": [
+                    1213,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1214,
+                    2,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 24,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 2711667,
+                  "cpu_ns": 2708000,
+                  "gc_before": [
+                    1219,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1220,
+                    2,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 3014875,
+                  "cpu_ns": 2957000,
+                  "gc_before": [
+                    1222,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1223,
+                    2,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 25,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 2687333,
+                  "cpu_ns": 2687000,
+                  "gc_before": [
+                    1228,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1229,
+                    2,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 2677375,
+                  "cpu_ns": 2676000,
+                  "gc_before": [
+                    1231,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1232,
+                    2,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 26,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 2645417,
+                  "cpu_ns": 2645000,
+                  "gc_before": [
+                    1237,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1238,
+                    2,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 2683000,
+                  "cpu_ns": 2683000,
+                  "gc_before": [
+                    1240,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1241,
+                    2,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 27,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 2659875,
+                  "cpu_ns": 2660000,
+                  "gc_before": [
+                    1246,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1247,
+                    2,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 2953750,
+                  "cpu_ns": 2889000,
+                  "gc_before": [
+                    1249,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1250,
+                    2,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 28,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 2625583,
+                  "cpu_ns": 2626000,
+                  "gc_before": [
+                    1255,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1256,
+                    2,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 2610167,
+                  "cpu_ns": 2610000,
+                  "gc_before": [
+                    1258,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1259,
+                    2,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 29,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 2656500,
+                  "cpu_ns": 2656000,
+                  "gc_before": [
+                    1264,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1265,
+                    2,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 2658542,
+                  "cpu_ns": 2654000,
+                  "gc_before": [
+                    1267,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1268,
+                    2,
+                    1
+                  ]
+                }
+              }
+            }
+          ],
+          "summary": {
+            "paired_wall_median": 1.001466700116922,
+            "paired_cpu_median": 1.0016945608356562,
+            "separate_wall_medians_ratio": 1.0004971136270107,
+            "wall_ratio_min": 0.7792391010882311,
+            "wall_ratio_max": 1.2353062917062416,
+            "wall_pairs_over_1_10": 5
+          }
+        },
+        {
+          "workload": "N=2000 unique_shuffled",
+          "size": 2000,
+          "points_json_sha256": "b9343d6711115913dc65ec53763d819062c9891bf5a92605a77d367655392af8",
+          "oracle_frontier_points": 2000,
+          "pairs": [
+            {
+              "pair_index": 0,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 14417709,
+                  "cpu_ns": 14309000,
+                  "gc_before": [
+                    1274,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1275,
+                    3,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 14872833,
+                  "cpu_ns": 14434000,
+                  "gc_before": [
+                    1277,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1279,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 1,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 14836541,
+                  "cpu_ns": 14425000,
+                  "gc_before": [
+                    1283,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1285,
+                    3,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 14550917,
+                  "cpu_ns": 14489000,
+                  "gc_before": [
+                    1286,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1287,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 2,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 14041250,
+                  "cpu_ns": 14041000,
+                  "gc_before": [
+                    1292,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1293,
+                    3,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 15011625,
+                  "cpu_ns": 14615000,
+                  "gc_before": [
+                    1295,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1297,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 3,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 15106750,
+                  "cpu_ns": 14498000,
+                  "gc_before": [
+                    1301,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1303,
+                    3,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 14753709,
+                  "cpu_ns": 14348000,
+                  "gc_before": [
+                    1304,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1305,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 4,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 14323625,
+                  "cpu_ns": 14192000,
+                  "gc_before": [
+                    1310,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1311,
+                    3,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 14750708,
+                  "cpu_ns": 14285000,
+                  "gc_before": [
+                    1313,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1315,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 5,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 14549833,
+                  "cpu_ns": 14095000,
+                  "gc_before": [
+                    1319,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1321,
+                    3,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 14581875,
+                  "cpu_ns": 14389000,
+                  "gc_before": [
+                    1322,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1323,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 6,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 13900166,
+                  "cpu_ns": 13896000,
+                  "gc_before": [
+                    1328,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1329,
+                    3,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 14947208,
+                  "cpu_ns": 14699000,
+                  "gc_before": [
+                    1331,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1333,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 7,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 14846916,
+                  "cpu_ns": 14472000,
+                  "gc_before": [
+                    1337,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1339,
+                    3,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 14400416,
+                  "cpu_ns": 14301000,
+                  "gc_before": [
+                    1340,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1341,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 8,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 14597083,
+                  "cpu_ns": 14163000,
+                  "gc_before": [
+                    1346,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1347,
+                    3,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 14686916,
+                  "cpu_ns": 14534000,
+                  "gc_before": [
+                    1349,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1351,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 9,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 14562583,
+                  "cpu_ns": 14109000,
+                  "gc_before": [
+                    1355,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1357,
+                    3,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 14351334,
+                  "cpu_ns": 14198000,
+                  "gc_before": [
+                    1358,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1359,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 10,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 13760666,
+                  "cpu_ns": 13760000,
+                  "gc_before": [
+                    1364,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1365,
+                    3,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 15169875,
+                  "cpu_ns": 14872000,
+                  "gc_before": [
+                    1367,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1369,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 11,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 14904541,
+                  "cpu_ns": 14735000,
+                  "gc_before": [
+                    1373,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1375,
+                    3,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 14884125,
+                  "cpu_ns": 14262000,
+                  "gc_before": [
+                    1376,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1377,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 12,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 14816500,
+                  "cpu_ns": 14599000,
+                  "gc_before": [
+                    1382,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1383,
+                    3,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 15785417,
+                  "cpu_ns": 15179000,
+                  "gc_before": [
+                    1385,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1387,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 13,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 15362750,
+                  "cpu_ns": 14688000,
+                  "gc_before": [
+                    1391,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1393,
+                    3,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 15549709,
+                  "cpu_ns": 14975000,
+                  "gc_before": [
+                    1394,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1395,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 14,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 14755875,
+                  "cpu_ns": 14625000,
+                  "gc_before": [
+                    1400,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1401,
+                    3,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 15159333,
+                  "cpu_ns": 14686000,
+                  "gc_before": [
+                    1403,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1405,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 15,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 14925958,
+                  "cpu_ns": 14575000,
+                  "gc_before": [
+                    1409,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1411,
+                    3,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 14536917,
+                  "cpu_ns": 14383000,
+                  "gc_before": [
+                    1412,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1413,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 16,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 16565000,
+                  "cpu_ns": 15293000,
+                  "gc_before": [
+                    1418,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1419,
+                    3,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 15778000,
+                  "cpu_ns": 15513000,
+                  "gc_before": [
+                    1421,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1423,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 17,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 15659042,
+                  "cpu_ns": 15016000,
+                  "gc_before": [
+                    1427,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1429,
+                    3,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 15328916,
+                  "cpu_ns": 14790000,
+                  "gc_before": [
+                    1430,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1431,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 18,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 15319583,
+                  "cpu_ns": 14786000,
+                  "gc_before": [
+                    1436,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1437,
+                    3,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 15237000,
+                  "cpu_ns": 15089000,
+                  "gc_before": [
+                    1439,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1441,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 19,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 15275375,
+                  "cpu_ns": 14798000,
+                  "gc_before": [
+                    1445,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1447,
+                    3,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 15541500,
+                  "cpu_ns": 14916000,
+                  "gc_before": [
+                    1448,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1449,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 20,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 15233375,
+                  "cpu_ns": 14564000,
+                  "gc_before": [
+                    1454,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1455,
+                    3,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 15071208,
+                  "cpu_ns": 14975000,
+                  "gc_before": [
+                    1457,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1459,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 21,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 15193458,
+                  "cpu_ns": 14738000,
+                  "gc_before": [
+                    1463,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1465,
+                    3,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 14549084,
+                  "cpu_ns": 14482000,
+                  "gc_before": [
+                    1466,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1467,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 22,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 14991542,
+                  "cpu_ns": 14518000,
+                  "gc_before": [
+                    1472,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1473,
+                    3,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 15488458,
+                  "cpu_ns": 14792000,
+                  "gc_before": [
+                    1475,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1477,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 23,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 14907750,
+                  "cpu_ns": 14732000,
+                  "gc_before": [
+                    1481,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1483,
+                    3,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 15601375,
+                  "cpu_ns": 15016000,
+                  "gc_before": [
+                    1484,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1485,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 24,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 15354334,
+                  "cpu_ns": 14781000,
+                  "gc_before": [
+                    1490,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1491,
+                    3,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 15490459,
+                  "cpu_ns": 14977000,
+                  "gc_before": [
+                    1493,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1495,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 25,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 14352584,
+                  "cpu_ns": 14247000,
+                  "gc_before": [
+                    1499,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1501,
+                    3,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 14657625,
+                  "cpu_ns": 14281000,
+                  "gc_before": [
+                    1502,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1503,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 26,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 14370083,
+                  "cpu_ns": 14304000,
+                  "gc_before": [
+                    1508,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1509,
+                    3,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 13981625,
+                  "cpu_ns": 13971000,
+                  "gc_before": [
+                    1511,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1513,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 27,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 14560750,
+                  "cpu_ns": 14245000,
+                  "gc_before": [
+                    1517,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1519,
+                    3,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 14643833,
+                  "cpu_ns": 14478000,
+                  "gc_before": [
+                    1520,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1521,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 28,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 14689042,
+                  "cpu_ns": 14396000,
+                  "gc_before": [
+                    1526,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1527,
+                    3,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 15115583,
+                  "cpu_ns": 14651000,
+                  "gc_before": [
+                    1529,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1531,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 29,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 14759833,
+                  "cpu_ns": 14176000,
+                  "gc_before": [
+                    1535,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1537,
+                    3,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 14564708,
+                  "cpu_ns": 14477000,
+                  "gc_before": [
+                    1538,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1539,
+                    3,
+                    1
+                  ]
+                }
+              }
+            }
+          ],
+          "summary": {
+            "paired_wall_median": 1.0171745473187241,
+            "paired_cpu_median": 1.0126087361741123,
+            "separate_wall_medians_ratio": 1.0224348904412879,
+            "wall_ratio_min": 0.9524901901599758,
+            "wall_ratio_max": 1.1024084880775393,
+            "wall_pairs_over_1_10": 1
+          }
+        }
+      ]
+    },
+    {
+      "process_index": 1,
+      "pid": 25318,
+      "environment": {
+        "python": "3.13.3",
+        "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+        "machine": "arm64",
+        "gc_enabled": true
+      },
+      "attempts": [
+        {
+          "workload": "N=2000 unique_shuffled",
+          "size": 2000,
+          "points_json_sha256": "b9343d6711115913dc65ec53763d819062c9891bf5a92605a77d367655392af8",
+          "oracle_frontier_points": 2000,
+          "pairs": [
+            {
+              "pair_index": 0,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 14799292,
+                  "cpu_ns": 14409000,
+                  "gc_before": [
+                    1027,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1028,
+                    3,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 15349334,
+                  "cpu_ns": 15053000,
+                  "gc_before": [
+                    1029,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1030,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 1,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 14502417,
+                  "cpu_ns": 14502000,
+                  "gc_before": [
+                    1032,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1033,
+                    3,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 14581875,
+                  "cpu_ns": 14452000,
+                  "gc_before": [
+                    1034,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1035,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 2,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 14768375,
+                  "cpu_ns": 14378000,
+                  "gc_before": [
+                    1037,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1038,
+                    3,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 14948584,
+                  "cpu_ns": 14586000,
+                  "gc_before": [
+                    1039,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1040,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 3,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 15373667,
+                  "cpu_ns": 14658000,
+                  "gc_before": [
+                    1042,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1043,
+                    3,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 14705750,
+                  "cpu_ns": 14448000,
+                  "gc_before": [
+                    1044,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1045,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 4,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 14213584,
+                  "cpu_ns": 13912000,
+                  "gc_before": [
+                    1047,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1048,
+                    3,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 15049042,
+                  "cpu_ns": 14719000,
+                  "gc_before": [
+                    1049,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1050,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 5,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 15356375,
+                  "cpu_ns": 14936000,
+                  "gc_before": [
+                    1052,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1053,
+                    3,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 14073791,
+                  "cpu_ns": 14070000,
+                  "gc_before": [
+                    1054,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1055,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 6,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 14617209,
+                  "cpu_ns": 14540000,
+                  "gc_before": [
+                    1057,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1058,
+                    3,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 15012000,
+                  "cpu_ns": 14653000,
+                  "gc_before": [
+                    1059,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1061,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 7,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 15127542,
+                  "cpu_ns": 14828000,
+                  "gc_before": [
+                    1065,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1067,
+                    3,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 15096458,
+                  "cpu_ns": 14543000,
+                  "gc_before": [
+                    1068,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1069,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 8,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 14423833,
+                  "cpu_ns": 14286000,
+                  "gc_before": [
+                    1074,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1075,
+                    3,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 14944417,
+                  "cpu_ns": 14573000,
+                  "gc_before": [
+                    1077,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1079,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 9,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 15155708,
+                  "cpu_ns": 14903000,
+                  "gc_before": [
+                    1083,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1085,
+                    3,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 14769500,
+                  "cpu_ns": 14402000,
+                  "gc_before": [
+                    1086,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1087,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 10,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 13912292,
+                  "cpu_ns": 13911000,
+                  "gc_before": [
+                    1092,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1093,
+                    3,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 14829875,
+                  "cpu_ns": 14719000,
+                  "gc_before": [
+                    1095,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1097,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 11,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 14849250,
+                  "cpu_ns": 14568000,
+                  "gc_before": [
+                    1101,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1103,
+                    3,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 14576791,
+                  "cpu_ns": 14442000,
+                  "gc_before": [
+                    1104,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1105,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 12,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 14776959,
+                  "cpu_ns": 14361000,
+                  "gc_before": [
+                    1110,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1111,
+                    3,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 15078708,
+                  "cpu_ns": 14984000,
+                  "gc_before": [
+                    1113,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1115,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 13,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 14766792,
+                  "cpu_ns": 14506000,
+                  "gc_before": [
+                    1119,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1121,
+                    3,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 14726334,
+                  "cpu_ns": 14494000,
+                  "gc_before": [
+                    1122,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1123,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 14,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 14595083,
+                  "cpu_ns": 14314000,
+                  "gc_before": [
+                    1128,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1129,
+                    3,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 14544125,
+                  "cpu_ns": 14544000,
+                  "gc_before": [
+                    1131,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1133,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 15,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 14532167,
+                  "cpu_ns": 14442000,
+                  "gc_before": [
+                    1137,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1139,
+                    3,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 14903000,
+                  "cpu_ns": 14468000,
+                  "gc_before": [
+                    1140,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1141,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 16,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 14270250,
+                  "cpu_ns": 14119000,
+                  "gc_before": [
+                    1146,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1147,
+                    3,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 15019375,
+                  "cpu_ns": 14487000,
+                  "gc_before": [
+                    1149,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1151,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 17,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 14875958,
+                  "cpu_ns": 14745000,
+                  "gc_before": [
+                    1155,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1157,
+                    3,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 14659125,
+                  "cpu_ns": 14318000,
+                  "gc_before": [
+                    1158,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1159,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 18,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 14684833,
+                  "cpu_ns": 14353000,
+                  "gc_before": [
+                    1164,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1165,
+                    3,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 14499000,
+                  "cpu_ns": 14495000,
+                  "gc_before": [
+                    1167,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1169,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 19,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 14903750,
+                  "cpu_ns": 14621000,
+                  "gc_before": [
+                    1173,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1175,
+                    3,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 14558667,
+                  "cpu_ns": 14445000,
+                  "gc_before": [
+                    1176,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1177,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 20,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 14098375,
+                  "cpu_ns": 14061000,
+                  "gc_before": [
+                    1182,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1183,
+                    3,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 15014750,
+                  "cpu_ns": 14670000,
+                  "gc_before": [
+                    1185,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1187,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 21,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 14476042,
+                  "cpu_ns": 14441000,
+                  "gc_before": [
+                    1191,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1193,
+                    3,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 14232167,
+                  "cpu_ns": 14146000,
+                  "gc_before": [
+                    1194,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1195,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 22,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 13812500,
+                  "cpu_ns": 13753000,
+                  "gc_before": [
+                    1200,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1201,
+                    3,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 14106875,
+                  "cpu_ns": 14106000,
+                  "gc_before": [
+                    1203,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1205,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 23,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 14647292,
+                  "cpu_ns": 14541000,
+                  "gc_before": [
+                    1209,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1211,
+                    3,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 14421917,
+                  "cpu_ns": 14047000,
+                  "gc_before": [
+                    1212,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1213,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 24,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 14630750,
+                  "cpu_ns": 14066000,
+                  "gc_before": [
+                    1218,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1219,
+                    3,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 14885333,
+                  "cpu_ns": 14844000,
+                  "gc_before": [
+                    1221,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1223,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 25,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 14830416,
+                  "cpu_ns": 14466000,
+                  "gc_before": [
+                    1227,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1229,
+                    3,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 14574500,
+                  "cpu_ns": 14233000,
+                  "gc_before": [
+                    1230,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1231,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 26,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 14177667,
+                  "cpu_ns": 14097000,
+                  "gc_before": [
+                    1236,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1237,
+                    3,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 14472625,
+                  "cpu_ns": 14462000,
+                  "gc_before": [
+                    1239,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1241,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 27,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 14897334,
+                  "cpu_ns": 14565000,
+                  "gc_before": [
+                    1245,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1247,
+                    3,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 14272041,
+                  "cpu_ns": 14213000,
+                  "gc_before": [
+                    1248,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1249,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 28,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 14294458,
+                  "cpu_ns": 14165000,
+                  "gc_before": [
+                    1254,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1255,
+                    3,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 14418083,
+                  "cpu_ns": 14357000,
+                  "gc_before": [
+                    1257,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1259,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 29,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 14716875,
+                  "cpu_ns": 14574000,
+                  "gc_before": [
+                    1263,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1265,
+                    3,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 14139042,
+                  "cpu_ns": 14095000,
+                  "gc_before": [
+                    1266,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1267,
+                    3,
+                    1
+                  ]
+                }
+              }
+            }
+          ],
+          "summary": {
+            "paired_wall_median": 1.0206123234354179,
+            "paired_cpu_median": 1.022810005444324,
+            "separate_wall_medians_ratio": 1.0209253168238759,
+            "wall_ratio_min": 0.9751168892169362,
+            "wall_ratio_max": 1.0911328013894763,
+            "wall_pairs_over_1_10": 0
+          }
+        },
+        {
+          "workload": "N=500 unique_reverse",
+          "size": 500,
+          "points_json_sha256": "ee5875e80b363f498e12228caaab988a3f07b872e8367b22a3efaf79927acacf",
+          "oracle_frontier_points": 500,
+          "pairs": [
+            {
+              "pair_index": 0,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 2711459,
+                  "cpu_ns": 2706000,
+                  "gc_before": [
+                    3,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    4,
+                    3,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 2837208,
+                  "cpu_ns": 2786000,
+                  "gc_before": [
+                    6,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    7,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 1,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 2742875,
+                  "cpu_ns": 2742000,
+                  "gc_before": [
+                    12,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    13,
+                    3,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 2719958,
+                  "cpu_ns": 2720000,
+                  "gc_before": [
+                    15,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    16,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 2,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 2661542,
+                  "cpu_ns": 2662000,
+                  "gc_before": [
+                    21,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    22,
+                    3,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 2738458,
+                  "cpu_ns": 2737000,
+                  "gc_before": [
+                    24,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    25,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 3,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 2689708,
+                  "cpu_ns": 2690000,
+                  "gc_before": [
+                    30,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    31,
+                    3,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 2858708,
+                  "cpu_ns": 2822000,
+                  "gc_before": [
+                    33,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    34,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 4,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 2672209,
+                  "cpu_ns": 2671000,
+                  "gc_before": [
+                    39,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    40,
+                    3,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 2704291,
+                  "cpu_ns": 2704000,
+                  "gc_before": [
+                    42,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    43,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 5,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 2647666,
+                  "cpu_ns": 2648000,
+                  "gc_before": [
+                    48,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    49,
+                    3,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 2666792,
+                  "cpu_ns": 2666000,
+                  "gc_before": [
+                    51,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    52,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 6,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 2727875,
+                  "cpu_ns": 2728000,
+                  "gc_before": [
+                    57,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    58,
+                    3,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 2861875,
+                  "cpu_ns": 2800000,
+                  "gc_before": [
+                    60,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    61,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 7,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 2684459,
+                  "cpu_ns": 2684000,
+                  "gc_before": [
+                    66,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    67,
+                    3,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 2660042,
+                  "cpu_ns": 2659000,
+                  "gc_before": [
+                    69,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    70,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 8,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 2633500,
+                  "cpu_ns": 2633000,
+                  "gc_before": [
+                    75,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    76,
+                    3,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 2632458,
+                  "cpu_ns": 2632000,
+                  "gc_before": [
+                    78,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    79,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 9,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 2639417,
+                  "cpu_ns": 2640000,
+                  "gc_before": [
+                    84,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    85,
+                    3,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 2824958,
+                  "cpu_ns": 2785000,
+                  "gc_before": [
+                    87,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    88,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 10,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 2672041,
+                  "cpu_ns": 2671000,
+                  "gc_before": [
+                    93,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    94,
+                    3,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 2709333,
+                  "cpu_ns": 2705000,
+                  "gc_before": [
+                    96,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    97,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 11,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 2653250,
+                  "cpu_ns": 2652000,
+                  "gc_before": [
+                    102,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    103,
+                    3,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 2638750,
+                  "cpu_ns": 2637000,
+                  "gc_before": [
+                    105,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    106,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 12,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 2680583,
+                  "cpu_ns": 2680000,
+                  "gc_before": [
+                    111,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    112,
+                    3,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 2722917,
+                  "cpu_ns": 2722000,
+                  "gc_before": [
+                    114,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    115,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 13,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 2799875,
+                  "cpu_ns": 2763000,
+                  "gc_before": [
+                    120,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    121,
+                    3,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 2644750,
+                  "cpu_ns": 2644000,
+                  "gc_before": [
+                    123,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    124,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 14,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 2705833,
+                  "cpu_ns": 2705000,
+                  "gc_before": [
+                    129,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    130,
+                    3,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 2669625,
+                  "cpu_ns": 2670000,
+                  "gc_before": [
+                    132,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    133,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 15,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 2686209,
+                  "cpu_ns": 2685000,
+                  "gc_before": [
+                    138,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    139,
+                    3,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 2642291,
+                  "cpu_ns": 2641000,
+                  "gc_before": [
+                    141,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    142,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 16,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 2811542,
+                  "cpu_ns": 2776000,
+                  "gc_before": [
+                    147,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    148,
+                    3,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 2678041,
+                  "cpu_ns": 2678000,
+                  "gc_before": [
+                    150,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    151,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 17,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 2650208,
+                  "cpu_ns": 2650000,
+                  "gc_before": [
+                    156,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    157,
+                    3,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 2635667,
+                  "cpu_ns": 2636000,
+                  "gc_before": [
+                    159,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    160,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 18,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 2642375,
+                  "cpu_ns": 2641000,
+                  "gc_before": [
+                    165,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    166,
+                    3,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 2648625,
+                  "cpu_ns": 2644000,
+                  "gc_before": [
+                    168,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    169,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 19,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 2895334,
+                  "cpu_ns": 2828000,
+                  "gc_before": [
+                    174,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    175,
+                    3,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 2656875,
+                  "cpu_ns": 2650000,
+                  "gc_before": [
+                    177,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    178,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 20,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 2679958,
+                  "cpu_ns": 2679000,
+                  "gc_before": [
+                    183,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    184,
+                    3,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 2637583,
+                  "cpu_ns": 2637000,
+                  "gc_before": [
+                    186,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    187,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 21,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 2647167,
+                  "cpu_ns": 2647000,
+                  "gc_before": [
+                    192,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    193,
+                    3,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 2640500,
+                  "cpu_ns": 2637000,
+                  "gc_before": [
+                    195,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    196,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 22,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 2829500,
+                  "cpu_ns": 2793000,
+                  "gc_before": [
+                    201,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    202,
+                    3,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 2662667,
+                  "cpu_ns": 2655000,
+                  "gc_before": [
+                    204,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    205,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 23,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 2636542,
+                  "cpu_ns": 2635000,
+                  "gc_before": [
+                    210,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    211,
+                    3,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 2640833,
+                  "cpu_ns": 2641000,
+                  "gc_before": [
+                    213,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    214,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 24,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 2647500,
+                  "cpu_ns": 2646000,
+                  "gc_before": [
+                    219,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    220,
+                    3,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 2636750,
+                  "cpu_ns": 2636000,
+                  "gc_before": [
+                    222,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    223,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 25,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 2767416,
+                  "cpu_ns": 2735000,
+                  "gc_before": [
+                    228,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    229,
+                    3,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 2645125,
+                  "cpu_ns": 2636000,
+                  "gc_before": [
+                    231,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    232,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 26,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 2626875,
+                  "cpu_ns": 2626000,
+                  "gc_before": [
+                    237,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    238,
+                    3,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 2649250,
+                  "cpu_ns": 2650000,
+                  "gc_before": [
+                    240,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    241,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 27,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 2623250,
+                  "cpu_ns": 2623000,
+                  "gc_before": [
+                    246,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    247,
+                    3,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 2634875,
+                  "cpu_ns": 2634000,
+                  "gc_before": [
+                    249,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    250,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 28,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 2631458,
+                  "cpu_ns": 2631000,
+                  "gc_before": [
+                    255,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    256,
+                    3,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 2749125,
+                  "cpu_ns": 2698000,
+                  "gc_before": [
+                    258,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    259,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 29,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 2609667,
+                  "cpu_ns": 2609000,
+                  "gc_before": [
+                    264,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    265,
+                    3,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 2615917,
+                  "cpu_ns": 2616000,
+                  "gc_before": [
+                    267,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    268,
+                    3,
+                    1
+                  ]
+                }
+              }
+            }
+          ],
+          "summary": {
+            "paired_wall_median": 1.0055060178001765,
+            "paired_cpu_median": 1.0054996797643896,
+            "separate_wall_medians_ratio": 1.005783238670079,
+            "wall_ratio_min": 0.9343207934418848,
+            "wall_ratio_max": 1.0897516819571866,
+            "wall_pairs_over_1_10": 0
+          }
+        }
+      ]
+    },
+    {
+      "process_index": 2,
+      "pid": 25323,
+      "environment": {
+        "python": "3.13.3",
+        "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+        "machine": "arm64",
+        "gc_enabled": true
+      },
+      "attempts": [
+        {
+          "workload": "N=500 unique_reverse",
+          "size": 500,
+          "points_json_sha256": "ee5875e80b363f498e12228caaab988a3f07b872e8367b22a3efaf79927acacf",
+          "oracle_frontier_points": 500,
+          "pairs": [
+            {
+              "pair_index": 0,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 2715750,
+                  "cpu_ns": 2712000,
+                  "gc_before": [
+                    1028,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1029,
+                    2,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 2906542,
+                  "cpu_ns": 2856000,
+                  "gc_before": [
+                    1030,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1031,
+                    2,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 1,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 2688500,
+                  "cpu_ns": 2688000,
+                  "gc_before": [
+                    1033,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1034,
+                    2,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 2656875,
+                  "cpu_ns": 2656000,
+                  "gc_before": [
+                    1035,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1036,
+                    2,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 2,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 2659334,
+                  "cpu_ns": 2659000,
+                  "gc_before": [
+                    1038,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1039,
+                    2,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 2709667,
+                  "cpu_ns": 2710000,
+                  "gc_before": [
+                    1040,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1041,
+                    2,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 3,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 2670542,
+                  "cpu_ns": 2669000,
+                  "gc_before": [
+                    1043,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1044,
+                    2,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 2864125,
+                  "cpu_ns": 2826000,
+                  "gc_before": [
+                    1045,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1046,
+                    2,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 4,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 2667750,
+                  "cpu_ns": 2660000,
+                  "gc_before": [
+                    1048,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1049,
+                    2,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 2647375,
+                  "cpu_ns": 2647000,
+                  "gc_before": [
+                    1050,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1051,
+                    2,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 5,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 2655167,
+                  "cpu_ns": 2655000,
+                  "gc_before": [
+                    1053,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1054,
+                    2,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 2636584,
+                  "cpu_ns": 2637000,
+                  "gc_before": [
+                    1055,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1056,
+                    2,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 6,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 2640917,
+                  "cpu_ns": 2640000,
+                  "gc_before": [
+                    1058,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1059,
+                    2,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 2779625,
+                  "cpu_ns": 2744000,
+                  "gc_before": [
+                    1060,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1061,
+                    2,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 7,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 2681000,
+                  "cpu_ns": 2673000,
+                  "gc_before": [
+                    1066,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1067,
+                    2,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 2635917,
+                  "cpu_ns": 2635000,
+                  "gc_before": [
+                    1069,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1070,
+                    2,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 8,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 2704375,
+                  "cpu_ns": 2705000,
+                  "gc_before": [
+                    1075,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1076,
+                    2,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 2608416,
+                  "cpu_ns": 2609000,
+                  "gc_before": [
+                    1078,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1079,
+                    2,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 9,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 2695333,
+                  "cpu_ns": 2694000,
+                  "gc_before": [
+                    1084,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1085,
+                    2,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 2628000,
+                  "cpu_ns": 2629000,
+                  "gc_before": [
+                    1087,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1088,
+                    2,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 10,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 2890958,
+                  "cpu_ns": 2849000,
+                  "gc_before": [
+                    1093,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1094,
+                    2,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 2656791,
+                  "cpu_ns": 2656000,
+                  "gc_before": [
+                    1096,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1097,
+                    2,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 11,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 2672125,
+                  "cpu_ns": 2672000,
+                  "gc_before": [
+                    1102,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1103,
+                    2,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 2630458,
+                  "cpu_ns": 2630000,
+                  "gc_before": [
+                    1105,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1106,
+                    2,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 12,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 2648792,
+                  "cpu_ns": 2648000,
+                  "gc_before": [
+                    1111,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1112,
+                    2,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 2697875,
+                  "cpu_ns": 2698000,
+                  "gc_before": [
+                    1114,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1115,
+                    2,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 13,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 2825500,
+                  "cpu_ns": 2786000,
+                  "gc_before": [
+                    1120,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1121,
+                    2,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 2659625,
+                  "cpu_ns": 2659000,
+                  "gc_before": [
+                    1123,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1124,
+                    2,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 14,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 2701292,
+                  "cpu_ns": 2700000,
+                  "gc_before": [
+                    1129,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1130,
+                    2,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 2634166,
+                  "cpu_ns": 2633000,
+                  "gc_before": [
+                    1132,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1133,
+                    2,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 15,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 2669042,
+                  "cpu_ns": 2668000,
+                  "gc_before": [
+                    1138,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1139,
+                    2,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 2673500,
+                  "cpu_ns": 2673000,
+                  "gc_before": [
+                    1141,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1142,
+                    2,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 16,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 2797666,
+                  "cpu_ns": 2742000,
+                  "gc_before": [
+                    1147,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1148,
+                    2,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 2653166,
+                  "cpu_ns": 2653000,
+                  "gc_before": [
+                    1150,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1151,
+                    2,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 17,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 2666959,
+                  "cpu_ns": 2663000,
+                  "gc_before": [
+                    1156,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1157,
+                    2,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 2623833,
+                  "cpu_ns": 2623000,
+                  "gc_before": [
+                    1159,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1160,
+                    2,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 18,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 2654541,
+                  "cpu_ns": 2654000,
+                  "gc_before": [
+                    1165,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1166,
+                    2,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 2656542,
+                  "cpu_ns": 2656000,
+                  "gc_before": [
+                    1168,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1169,
+                    2,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 19,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 2770375,
+                  "cpu_ns": 2740000,
+                  "gc_before": [
+                    1174,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1175,
+                    2,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 2646333,
+                  "cpu_ns": 2646000,
+                  "gc_before": [
+                    1177,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1178,
+                    2,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 20,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 2693917,
+                  "cpu_ns": 2694000,
+                  "gc_before": [
+                    1183,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1184,
+                    2,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 2631875,
+                  "cpu_ns": 2631000,
+                  "gc_before": [
+                    1186,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1187,
+                    2,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 21,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 2636792,
+                  "cpu_ns": 2637000,
+                  "gc_before": [
+                    1192,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1193,
+                    2,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 2627375,
+                  "cpu_ns": 2627000,
+                  "gc_before": [
+                    1195,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1196,
+                    2,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 22,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 2724750,
+                  "cpu_ns": 2701000,
+                  "gc_before": [
+                    1201,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1202,
+                    2,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 2675750,
+                  "cpu_ns": 2669000,
+                  "gc_before": [
+                    1204,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1205,
+                    2,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 23,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 2639125,
+                  "cpu_ns": 2638000,
+                  "gc_before": [
+                    1210,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1211,
+                    2,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 2633084,
+                  "cpu_ns": 2632000,
+                  "gc_before": [
+                    1213,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1214,
+                    2,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 24,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 2643958,
+                  "cpu_ns": 2643000,
+                  "gc_before": [
+                    1219,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1220,
+                    2,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 2643917,
+                  "cpu_ns": 2644000,
+                  "gc_before": [
+                    1222,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1223,
+                    2,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 25,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 2652167,
+                  "cpu_ns": 2651000,
+                  "gc_before": [
+                    1228,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1229,
+                    2,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 2781708,
+                  "cpu_ns": 2733000,
+                  "gc_before": [
+                    1231,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1232,
+                    2,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 26,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 2619459,
+                  "cpu_ns": 2619000,
+                  "gc_before": [
+                    1237,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1238,
+                    2,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 2619542,
+                  "cpu_ns": 2619000,
+                  "gc_before": [
+                    1240,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1241,
+                    2,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 27,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 2620333,
+                  "cpu_ns": 2620000,
+                  "gc_before": [
+                    1246,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1247,
+                    2,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 2614958,
+                  "cpu_ns": 2614000,
+                  "gc_before": [
+                    1249,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1250,
+                    2,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 28,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 2722875,
+                  "cpu_ns": 2722000,
+                  "gc_before": [
+                    1255,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1256,
+                    2,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 2962041,
+                  "cpu_ns": 2927000,
+                  "gc_before": [
+                    1258,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1259,
+                    2,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 29,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 2726792,
+                  "cpu_ns": 2726000,
+                  "gc_before": [
+                    1264,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1265,
+                    2,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 2912917,
+                  "cpu_ns": 2887000,
+                  "gc_before": [
+                    1267,
+                    2,
+                    1
+                  ],
+                  "gc_after": [
+                    1268,
+                    2,
+                    1
+                  ]
+                }
+              }
+            }
+          ],
+          "summary": {
+            "paired_wall_median": 1.0021748751032957,
+            "paired_cpu_median": 1.0022874840408091,
+            "separate_wall_medians_ratio": 1.003722953706297,
+            "wall_ratio_min": 0.9190002068518464,
+            "wall_ratio_max": 1.087835835284396,
+            "wall_pairs_over_1_10": 0
+          }
+        },
+        {
+          "workload": "N=2000 unique_shuffled",
+          "size": 2000,
+          "points_json_sha256": "b9343d6711115913dc65ec53763d819062c9891bf5a92605a77d367655392af8",
+          "oracle_frontier_points": 2000,
+          "pairs": [
+            {
+              "pair_index": 0,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 14189375,
+                  "cpu_ns": 14139000,
+                  "gc_before": [
+                    1274,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1275,
+                    3,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 14424750,
+                  "cpu_ns": 14379000,
+                  "gc_before": [
+                    1277,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1279,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 1,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 13932625,
+                  "cpu_ns": 13932000,
+                  "gc_before": [
+                    1283,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1285,
+                    3,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 14438250,
+                  "cpu_ns": 14373000,
+                  "gc_before": [
+                    1286,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1287,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 2,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 14193584,
+                  "cpu_ns": 14142000,
+                  "gc_before": [
+                    1292,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1293,
+                    3,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 14428125,
+                  "cpu_ns": 14375000,
+                  "gc_before": [
+                    1295,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1297,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 3,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 14485083,
+                  "cpu_ns": 14417000,
+                  "gc_before": [
+                    1301,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1303,
+                    3,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 14142166,
+                  "cpu_ns": 14087000,
+                  "gc_before": [
+                    1304,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1305,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 4,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 13981125,
+                  "cpu_ns": 13938000,
+                  "gc_before": [
+                    1310,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1311,
+                    3,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 14175750,
+                  "cpu_ns": 14173000,
+                  "gc_before": [
+                    1313,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1315,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 5,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 14321708,
+                  "cpu_ns": 14279000,
+                  "gc_before": [
+                    1319,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1321,
+                    3,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 14075167,
+                  "cpu_ns": 14013000,
+                  "gc_before": [
+                    1322,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1323,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 6,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 13942834,
+                  "cpu_ns": 13917000,
+                  "gc_before": [
+                    1328,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1329,
+                    3,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 14346000,
+                  "cpu_ns": 14313000,
+                  "gc_before": [
+                    1331,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1333,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 7,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 14113833,
+                  "cpu_ns": 14077000,
+                  "gc_before": [
+                    1337,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1339,
+                    3,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 13749791,
+                  "cpu_ns": 13750000,
+                  "gc_before": [
+                    1340,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1341,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 8,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 14052958,
+                  "cpu_ns": 14010000,
+                  "gc_before": [
+                    1346,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1347,
+                    3,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 14417750,
+                  "cpu_ns": 14375000,
+                  "gc_before": [
+                    1349,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1351,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 9,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 14122250,
+                  "cpu_ns": 14072000,
+                  "gc_before": [
+                    1355,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1357,
+                    3,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 14054375,
+                  "cpu_ns": 14027000,
+                  "gc_before": [
+                    1358,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1359,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 10,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 14036500,
+                  "cpu_ns": 13988000,
+                  "gc_before": [
+                    1364,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1365,
+                    3,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 14285291,
+                  "cpu_ns": 14236000,
+                  "gc_before": [
+                    1367,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1369,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 11,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 13949291,
+                  "cpu_ns": 13948000,
+                  "gc_before": [
+                    1373,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1375,
+                    3,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 14190041,
+                  "cpu_ns": 14140000,
+                  "gc_before": [
+                    1376,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1377,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 12,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 13913667,
+                  "cpu_ns": 13881000,
+                  "gc_before": [
+                    1382,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1383,
+                    3,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 14488875,
+                  "cpu_ns": 14439000,
+                  "gc_before": [
+                    1385,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1387,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 13,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 14269417,
+                  "cpu_ns": 14231000,
+                  "gc_before": [
+                    1391,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1393,
+                    3,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 14161375,
+                  "cpu_ns": 14120000,
+                  "gc_before": [
+                    1394,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1395,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 14,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 13882833,
+                  "cpu_ns": 13883000,
+                  "gc_before": [
+                    1400,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1401,
+                    3,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 14490125,
+                  "cpu_ns": 14446000,
+                  "gc_before": [
+                    1403,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1405,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 15,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 14243541,
+                  "cpu_ns": 14173000,
+                  "gc_before": [
+                    1409,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1411,
+                    3,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 14215167,
+                  "cpu_ns": 14176000,
+                  "gc_before": [
+                    1412,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1413,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 16,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 14109875,
+                  "cpu_ns": 14052000,
+                  "gc_before": [
+                    1418,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1419,
+                    3,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 14324750,
+                  "cpu_ns": 14294000,
+                  "gc_before": [
+                    1421,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1423,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 17,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 14048292,
+                  "cpu_ns": 14013000,
+                  "gc_before": [
+                    1427,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1429,
+                    3,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 13746541,
+                  "cpu_ns": 13746000,
+                  "gc_before": [
+                    1430,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1431,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 18,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 13997333,
+                  "cpu_ns": 13959000,
+                  "gc_before": [
+                    1436,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1437,
+                    3,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 14532875,
+                  "cpu_ns": 14489000,
+                  "gc_before": [
+                    1439,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1441,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 19,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 14286042,
+                  "cpu_ns": 14246000,
+                  "gc_before": [
+                    1445,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1447,
+                    3,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 14182708,
+                  "cpu_ns": 14120000,
+                  "gc_before": [
+                    1448,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1449,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 20,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 14250041,
+                  "cpu_ns": 14216000,
+                  "gc_before": [
+                    1454,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1455,
+                    3,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 14603416,
+                  "cpu_ns": 14553000,
+                  "gc_before": [
+                    1457,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1459,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 21,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 14017708,
+                  "cpu_ns": 14017000,
+                  "gc_before": [
+                    1463,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1465,
+                    3,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 14271000,
+                  "cpu_ns": 14200000,
+                  "gc_before": [
+                    1466,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1467,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 22,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 14119500,
+                  "cpu_ns": 14081000,
+                  "gc_before": [
+                    1472,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1473,
+                    3,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 14245417,
+                  "cpu_ns": 14184000,
+                  "gc_before": [
+                    1475,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1477,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 23,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 14098750,
+                  "cpu_ns": 14029000,
+                  "gc_before": [
+                    1481,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1483,
+                    3,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 14140500,
+                  "cpu_ns": 14102000,
+                  "gc_before": [
+                    1484,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1485,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 24,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 14107416,
+                  "cpu_ns": 14053000,
+                  "gc_before": [
+                    1490,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1491,
+                    3,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 14261208,
+                  "cpu_ns": 14261000,
+                  "gc_before": [
+                    1493,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1495,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 25,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 14223916,
+                  "cpu_ns": 14180000,
+                  "gc_before": [
+                    1499,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1501,
+                    3,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 14163375,
+                  "cpu_ns": 14120000,
+                  "gc_before": [
+                    1502,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1503,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 26,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 13888417,
+                  "cpu_ns": 13829000,
+                  "gc_before": [
+                    1508,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1509,
+                    3,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 14335750,
+                  "cpu_ns": 14265000,
+                  "gc_before": [
+                    1511,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1513,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 27,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 15126500,
+                  "cpu_ns": 15016000,
+                  "gc_before": [
+                    1517,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1519,
+                    3,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 14919125,
+                  "cpu_ns": 14755000,
+                  "gc_before": [
+                    1520,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1521,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 28,
+              "order": [
+                "frontier",
+                "frontier_size_guard"
+              ],
+              "blocks": {
+                "frontier": {
+                  "wall_ns": 14473667,
+                  "cpu_ns": 14473000,
+                  "gc_before": [
+                    1526,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1527,
+                    3,
+                    1
+                  ]
+                },
+                "frontier_size_guard": {
+                  "wall_ns": 15385167,
+                  "cpu_ns": 15283000,
+                  "gc_before": [
+                    1529,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1531,
+                    3,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "pair_index": 29,
+              "order": [
+                "frontier_size_guard",
+                "frontier"
+              ],
+              "blocks": {
+                "frontier_size_guard": {
+                  "wall_ns": 15659000,
+                  "cpu_ns": 15364000,
+                  "gc_before": [
+                    1535,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1537,
+                    3,
+                    1
+                  ]
+                },
+                "frontier": {
+                  "wall_ns": 14927167,
+                  "cpu_ns": 14870000,
+                  "gc_before": [
+                    1538,
+                    3,
+                    1
+                  ],
+                  "gc_after": [
+                    1539,
+                    3,
+                    1
+                  ]
+                }
+              }
+            }
+          ],
+          "summary": {
+            "paired_wall_median": 1.01655627709607,
+            "paired_cpu_median": 1.0174553334022067,
+            "separate_wall_medians_ratio": 1.0123053786270346,
+            "wall_ratio_min": 0.9649801741900854,
+            "wall_ratio_max": 1.0629764385210743,
+            "wall_pairs_over_1_10": 0
+          }
+        }
+      ]
+    }
+  ],
+  "review": "独立AI評価はnot_run。総当たりオラクルと両方式の結果一致を各プロセスで検査。",
+  "limitations": "合成2条件のローカル計時。CPU・壁時計の差だけで原因は特定できない。実EDAワークフロー性能と需要は未確認。",
+  "decision": "計時差の診断結果を記録する。旧候補と長さ分岐は保留のまま。独立評価・実運用・需要の検証なしに昇格しない",
+  "score": null,
+  "publish_candidate": false,
+  "parent_run_id": "5b392878a1ab4315ba171334645997ea",
+  "contract": "experiments/timing_diagnostic_contract_2026-12-01.json",
+  "contract_sha256": "de6790f05e07d128cb455cdde08ac3d5a08045fedf37423ed5d53e61a5e8c7f3",
+  "runner_sha256": "ffe4365cf2aa2f7efee8efb58f0ce600a1f249bae9b6326f670434c926e99ca2",
+  "frozen_sources_sha256": {
+    "experiments/frontier.py": "c5b814c4d124a951b733efd7d1054fc7765fe2550e2185a9293c746ba109a6ed",
+    "experiments/frontier_benchmark.py": "25b8fd7e4cb3a61790042a91d7034b884d57e54c70c05477a3e0992720879797",
+    "experiments/unique_guard_validation.py": "314d126ddf67ddee2a98343add01d385486f88683f6003a3c1f016e99a34fa01",
+    "experiments/size_guard_validation.py": "a659f98b70dad1f05d9bb1465a83561abd9da52e19df87d6fd5bb5c04bad610d"
+  },
+  "prior_regression_limit": "1.10"
+}

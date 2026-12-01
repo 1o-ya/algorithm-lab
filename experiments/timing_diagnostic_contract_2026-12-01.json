@@ -1,0 +1,40 @@
+{
+  "topic": "長さ分岐の再計測で生じた計時差の診断",
+  "parent_run_id": "5b392878a1ab4315ba171334645997ea",
+  "purpose": "初回と再計測の差を切り分ける診断。候補の合格判定や販売判断には使用しない",
+  "hypothesis": "同じ回の対計時では、方式ごとの中央値を別々に割った値より退行比が安定する可能性がある。壁時計とCPU時間の差を併記するが、差だけで原因を断定しない",
+  "frozen_sources_sha256": {
+    "experiments/frontier.py": "c5b814c4d124a951b733efd7d1054fc7765fe2550e2185a9293c746ba109a6ed",
+    "experiments/frontier_benchmark.py": "25b8fd7e4cb3a61790042a91d7034b884d57e54c70c05477a3e0992720879797",
+    "experiments/unique_guard_validation.py": "314d126ddf67ddee2a98343add01d385486f88683f6003a3c1f016e99a34fa01",
+    "experiments/size_guard_validation.py": "a659f98b70dad1f05d9bb1465a83561abd9da52e19df87d6fd5bb5c04bad610d"
+  },
+  "synthetic_seed": 20261201,
+  "workloads": [
+    {
+      "name": "N=500 unique_reverse",
+      "size": 500,
+      "points_json_sha256": "ee5875e80b363f498e12228caaab988a3f07b872e8367b22a3efaf79927acacf"
+    },
+    {
+      "name": "N=2000 unique_shuffled",
+      "size": 2000,
+      "points_json_sha256": "b9343d6711115913dc65ec53763d819062c9891bf5a92605a77d367655392af8"
+    }
+  ],
+  "measurement": {
+    "fresh_processes": 3,
+    "warmups_per_algorithm_per_workload": 3,
+    "pairs_per_process_per_workload": 30,
+    "calls_per_algorithm_block": 40,
+    "algorithm_order": "偶数ペアは基準法→長さ分岐、奇数ペアは長さ分岐→基準法",
+    "workload_order": "プロセス0と2はN=500→N=2000、プロセス1は逆順",
+    "timers": ["perf_counter_ns", "process_time_ns"],
+    "gc_observation": "各計時ブロックの前後にgc.get_count()を記録",
+    "primary_summary": "条件・プロセスごとに30個の同一ペア内の壁時計比の中央値",
+    "secondary_summaries": ["同一ペア内のCPU時間比の中央値", "壁時計・CPU時間の各試料と分布", "従来の方式別中央値比"]
+  },
+  "prior_regression_limit": "1.10",
+  "invalidation": ["凍結ソースまたは入力ハッシュの不一致", "正解オラクル不一致", "3プロセス×2条件×30ペアの欠損", "計時値が0以下"],
+  "decision": "計時差の診断結果を記録する。旧候補と長さ分岐は保留のまま。独立評価・実運用・需要の検証なしに昇格しない"
+}
