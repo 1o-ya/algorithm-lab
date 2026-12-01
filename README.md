@@ -1,6 +1,6 @@
 # Algorithm Lab
 
-技術課題を選び、実装・比較し、仮説と結果をSQLiteに蓄積する実験基盤です。Python 3.10+、外部依存なし。
+技術課題を選び、実装・比較し、仮説と結果をSQLiteに蓄積する実験基盤です。実験本体はPython 3.10+、外部依存なし。X公式APIへの単発投稿だけ `tweepy` と `python-dotenv` を別途使用します。
 
 ## 公開状態
 
@@ -17,6 +17,7 @@
 - `python3 scripts/export_public.py /path/to/clean-checkout` で許可した研究ファイルだけを公開用Gitにコピー
 - `python3 publication.py list [RUN_ID]` で実際に公開したURLを確認
 - `python3 -m scripts.build_social_drafts 62f941c9266e4f3aad1b94daa6533c4e experiments/metrics4ml_validation.json draft.md` で、この追試の未投稿原稿を生成
+- `python3 -m scripts.publish_x --help` で公式X APIの単発投稿条件を確認。必要な追加パッケージは `requirements-x.txt` に固定。実行前にアカウントの上限・残高・自動補充を開発者画面で再確認
 
 登録JSONには topic、demand、hypothesis、development、attempts、review、limitations、decision、score を含めます。score は0〜100の整数または未採点ならnull。需要の根拠はURLと観測内容、試行は方式別の実測と判断を記録してください。点数は技術評価です。採用や課金の可能性は記録に根拠を添えます。
 
@@ -44,6 +45,7 @@ python3 -m experiments.metrics4ml_validation work/external/metrics-v212.tar.gz
 
 退行条件を改善するため、評価方法と1.1倍の上限を実装前に固定しました。最初の[面積サンプル分岐](reports/unique-guard-validation-2026-12-01.md)は `N=500 unique_shuffled` で基準比1.13倍となり保留。次の[長さ分岐](reports/size-guard-validation-2026-12-01.md)は初回14条件で上限内でしたが、[同条件の再計測](reports/size-guard-replay-2026-12-01.md)では2条件で上限超過となりました。また `N=500 high_dup_unsorted` で旧候補の速度改善を失います。全計時試料をJSONに残し、再計測可能なスクリプトも公開します。長さ分岐は退行の再発と独立AI評価未実施のため保留です。実運用の性能と需要も未確認です。
 この追加改善の顛末は [noteの記事](https://note.com/ai_izon/n/nb20b1f408e0b) にも公開しています。
+12月2日の[対計時診断](reports/timing-diagnostic-2026-12-01.md)では、退行が出た合成2条件を3プロセスで測り、対の壁時計比中央値は1.0015〜1.0206倍でした。直前の上限超過はこの診断では再現せず、原因は未特定です。候補の保留は解除していません。
 
 ## 実験方針の更新
 
@@ -51,6 +53,6 @@ python3 -m experiments.metrics4ml_validation work/external/metrics-v212.tar.gz
 各入力で基準実装・現行候補・新候補を同じ条件で測定し、実行順を交替する。
 総合点を満たしても、事前に決めた性能退行の上限を超えた候補は保留し、
 登録JSONに publish_candidate を false と記録する。
-次回は同条件で計時が揺れた原因を切り分け、別セッションでの再現性と実ワークフローの入力分布を確認する。既知データに合わせて1.1倍の上限を書き換えない。
+次回は計時差の外部要因と実ワークフローの入力分布を確認する。既知データに合わせて1.1倍の上限を書き換えない。
 
 公開と投稿の判定は `PUBLICATION_POLICY.md` に記載する。

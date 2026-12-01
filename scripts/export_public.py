@@ -6,9 +6,9 @@ from pathlib import Path
 
 SOURCE = Path(__file__).resolve().parents[1]
 ROOT_FILES = (
-    ".gitignore", "README.md", "PUBLICATION_POLICY.md", "FIRST_RUN.md",
+    ".gitignore", "README.md", "PUBLICATION_POLICY.md", "FIRST_RUN.md", "requirements-x.txt",
     "lab.py", "publication.py", "scripts/export_public.py",
-    "scripts/build_social_drafts.py",
+    "scripts/build_social_drafts.py", "scripts/publish_x.py",
 )
 CHILD_PATTERNS = (
     "experiments/*.py", "experiments/*.json", "tests/*.py", "reports/*.md",
