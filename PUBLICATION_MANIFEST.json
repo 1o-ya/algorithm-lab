@@ -1,0 +1,21 @@
+{
+  ".gitignore": "ab7e4d92ebc6ac0993125d269c817c2e33de41125ad24d6be6182116791ac0cb",
+  "FIRST_RUN.md": "2285b952a38303f54d302379e0b784e07245596d734f1525947be398a54f90be",
+  "PUBLICATION_POLICY.md": "9a4ae6923f7b880ef747f1862b5bdcacebc9eee496c779db9db60015a0b4a87b",
+  "README.md": "50f26c27184f6cea761a097112d824c2b94557f7a8c09246feb3a0183ad738f3",
+  "experiments/frontier.py": "80a27bd111ade5438478c2f56984461900b5885d5401027d933b4efaaa9e281b",
+  "experiments/frontier_benchmark.py": "25b8fd7e4cb3a61790042a91d7034b884d57e54c70c05477a3e0992720879797",
+  "experiments/frontier_followup.json": "189d43e1f5b585b3f7afdd139b185fc3d751a6d4085111b96f8c40eb6291dff1",
+  "experiments/frontier_followup.py": "567fd7b38ab255eb31546738bc9d2839c09aae836b7c5ce5e33e61156fbc2dfb",
+  "experiments/metrics4ml_validation.json": "e58481a6b62018b1cdcf2b1454d3441a0e349a3b27dd07e911fb36d8a6e49fba",
+  "experiments/metrics4ml_validation.py": "b75d481c444bd8ccbf327a62881fc4ad7660f6aaa477dde4aba0adc99ea388c0",
+  "lab.py": "d07c89757094d5e4ec8d4e671ef9b9898c1faa2ffc86585b7284a0bf8691c049",
+  "publication.py": "93883f41cde2d197fd92f26839579fe4c8c6e9cce4ebfa5f9bc96e756d4fecf0",
+  "reports/eda-validation-2026-12-01.md": "2796edc4bed28e44c827dc6326ca18645ea8693e35a9f0f31ae8c7b2d639be30",
+  "scripts/export_public.py": "ed044a6441e346b2d79fe86c73f77b9da23fecd50cfe1572d6055b387c4c4333",
+  "tests/test_frontier.py": "617883d40d8118e45107f05b00c05cde88a609750ce89b3a836ef80377f6cfd6",
+  "tests/test_lab.py": "ac175206a40535825015c1fa10c71d97da6b334e453da38071e458ffe277566a",
+  "tests/test_metrics4ml_validation.py": "5a2dadb322c5f34976277e597f351d431fffba844fe7c4302d0ebdefe60aede9",
+  "tests/test_public_export.py": "0623464c8fb9d76d5571125a7cc4118912041158be099585e51bba8d1b3a6736",
+  "tests/test_publication.py": "b004d272a2c5465a23aa64f8f8ce92604bf46a026900056a3e2e5216cb1d98d6"
+}

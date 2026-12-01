@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+lab.sqlite3
+lab.sqlite3-*
+work/
+public/
+.DS_Store

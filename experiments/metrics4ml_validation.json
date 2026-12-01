@@ -1,0 +1,443 @@
+{
+  "topic": "公開EDA測定値によるパレート前線候補の追試",
+  "demand": "市場需要・採用・有料要望は未確認。公開EDAデータは入力分布の検証材料。",
+  "hypothesis": "面積重複の多い実測点では集約が効き、重複の少ない実測点では退行の有無が判明する。",
+  "development": "IEEE CEDA DATCのibex実験をプラットフォーム別に抽出。総当たりオラクルで正解を確認し、実測値の順序を3条件で比較。11回の交替順・各40回反復で計時。",
+  "attempts": [
+    {
+      "platform": "asap7",
+      "order": "archive_member_order",
+      "total": 2295,
+      "valid": 1382,
+      "rejected": {
+        "area_invalid": 854,
+        "area_and_period_invalid": 59
+      },
+      "unique_areas": 50,
+      "area_scale": 1,
+      "period_scale": 3,
+      "measurements": [
+        {
+          "algorithm": "frontier",
+          "median_ns": 253655,
+          "sample_ns": [
+            256741,
+            256409,
+            253655,
+            256901,
+            260094,
+            252775,
+            250518,
+            252886,
+            249797,
+            249793,
+            254009
+          ],
+          "frontier_points": 2
+        },
+        {
+          "algorithm": "frontier_by_area",
+          "median_ns": 99278,
+          "sample_ns": [
+            99916,
+            99412,
+            99580,
+            100741,
+            99273,
+            99572,
+            97137,
+            96689,
+            99278,
+            99071,
+            99019
+          ],
+          "frontier_points": 2
+        },
+        {
+          "algorithm": "frontier_adaptive",
+          "median_ns": 102044,
+          "sample_ns": [
+            102560,
+            101609,
+            102453,
+            102044,
+            103669,
+            104272,
+            101234,
+            99640,
+            101658,
+            100527,
+            103447
+          ],
+          "frontier_points": 2
+        }
+      ]
+    },
+    {
+      "platform": "asap7",
+      "order": "area_sorted",
+      "total": 2295,
+      "valid": 1382,
+      "rejected": {
+        "area_invalid": 854,
+        "area_and_period_invalid": 59
+      },
+      "unique_areas": 50,
+      "area_scale": 1,
+      "period_scale": 3,
+      "measurements": [
+        {
+          "algorithm": "frontier",
+          "median_ns": 251419,
+          "sample_ns": [
+            251419,
+            248502,
+            239346,
+            250450,
+            255002,
+            250407,
+            250553,
+            260844,
+            257763,
+            252720,
+            254742
+          ],
+          "frontier_points": 2
+        },
+        {
+          "algorithm": "frontier_by_area",
+          "median_ns": 92331,
+          "sample_ns": [
+            91743,
+            92241,
+            89627,
+            92679,
+            94107,
+            92260,
+            92266,
+            92754,
+            92781,
+            92331,
+            92898
+          ],
+          "frontier_points": 2
+        },
+        {
+          "algorithm": "frontier_adaptive",
+          "median_ns": 90458,
+          "sample_ns": [
+            90458,
+            90102,
+            86503,
+            95306,
+            95555,
+            89761,
+            90963,
+            90218,
+            91522,
+            90418,
+            90782
+          ],
+          "frontier_points": 2
+        }
+      ]
+    },
+    {
+      "platform": "asap7",
+      "order": "seeded_shuffle",
+      "total": 2295,
+      "valid": 1382,
+      "rejected": {
+        "area_invalid": 854,
+        "area_and_period_invalid": 59
+      },
+      "unique_areas": 50,
+      "area_scale": 1,
+      "period_scale": 3,
+      "measurements": [
+        {
+          "algorithm": "frontier",
+          "median_ns": 251282,
+          "sample_ns": [
+            255010,
+            253862,
+            252900,
+            252060,
+            252617,
+            249292,
+            249248,
+            251282,
+            249898,
+            249670,
+            250036
+          ],
+          "frontier_points": 2
+        },
+        {
+          "algorithm": "frontier_by_area",
+          "median_ns": 99901,
+          "sample_ns": [
+            100327,
+            99827,
+            99901,
+            99168,
+            100115,
+            99894,
+            99480,
+            99977,
+            98568,
+            99975,
+            100232
+          ],
+          "frontier_points": 2
+        },
+        {
+          "algorithm": "frontier_adaptive",
+          "median_ns": 103011,
+          "sample_ns": [
+            104731,
+            102798,
+            103253,
+            103914,
+            103011,
+            103107,
+            103495,
+            102795,
+            102559,
+            102444,
+            102918
+          ],
+          "frontier_points": 2
+        }
+      ]
+    },
+    {
+      "platform": "sky130hd",
+      "order": "archive_member_order",
+      "total": 2295,
+      "valid": 463,
+      "rejected": {
+        "area_and_period_invalid": 1832
+      },
+      "unique_areas": 460,
+      "area_scale": 1,
+      "period_scale": 3,
+      "measurements": [
+        {
+          "algorithm": "frontier",
+          "median_ns": 54403,
+          "sample_ns": [
+            55251,
+            54733,
+            53191,
+            53211,
+            54403,
+            54435,
+            54301,
+            56507,
+            56039,
+            53481,
+            53882
+          ],
+          "frontier_points": 7
+        },
+        {
+          "algorithm": "frontier_by_area",
+          "median_ns": 93822,
+          "sample_ns": [
+            94781,
+            95128,
+            93058,
+            92906,
+            92540,
+            93196,
+            93640,
+            95016,
+            94833,
+            94022,
+            93822
+          ],
+          "frontier_points": 7
+        },
+        {
+          "algorithm": "frontier_adaptive",
+          "median_ns": 70055,
+          "sample_ns": [
+            71830,
+            69651,
+            69885,
+            70527,
+            70055,
+            69708,
+            70277,
+            70019,
+            73883,
+            71952,
+            69536
+          ],
+          "frontier_points": 7
+        }
+      ]
+    },
+    {
+      "platform": "sky130hd",
+      "order": "area_sorted",
+      "total": 2295,
+      "valid": 463,
+      "rejected": {
+        "area_and_period_invalid": 1832
+      },
+      "unique_areas": 460,
+      "area_scale": 1,
+      "period_scale": 3,
+      "measurements": [
+        {
+          "algorithm": "frontier",
+          "median_ns": 54030,
+          "sample_ns": [
+            54527,
+            54595,
+            54484,
+            53960,
+            54294,
+            53759,
+            54030,
+            53596,
+            53537,
+            53263,
+            54404
+          ],
+          "frontier_points": 7
+        },
+        {
+          "algorithm": "frontier_by_area",
+          "median_ns": 95707,
+          "sample_ns": [
+            97040,
+            95714,
+            95940,
+            95151,
+            95331,
+            95568,
+            95278,
+            95942,
+            96552,
+            94629,
+            95707
+          ],
+          "frontier_points": 7
+        },
+        {
+          "algorithm": "frontier_adaptive",
+          "median_ns": 53204,
+          "sample_ns": [
+            53465,
+            52818,
+            52952,
+            53714,
+            53361,
+            53204,
+            53719,
+            51696,
+            53084,
+            53018,
+            53575
+          ],
+          "frontier_points": 7
+        }
+      ]
+    },
+    {
+      "platform": "sky130hd",
+      "order": "seeded_shuffle",
+      "total": 2295,
+      "valid": 463,
+      "rejected": {
+        "area_and_period_invalid": 1832
+      },
+      "unique_areas": 460,
+      "area_scale": 1,
+      "period_scale": 3,
+      "measurements": [
+        {
+          "algorithm": "frontier",
+          "median_ns": 54745,
+          "sample_ns": [
+            55386,
+            55669,
+            53955,
+            54782,
+            54612,
+            54465,
+            54556,
+            54495,
+            54745,
+            54873,
+            59485
+          ],
+          "frontier_points": 7
+        },
+        {
+          "algorithm": "frontier_by_area",
+          "median_ns": 95378,
+          "sample_ns": [
+            95600,
+            94995,
+            94841,
+            96011,
+            94095,
+            95142,
+            95967,
+            94598,
+            95804,
+            95378,
+            95610
+          ],
+          "frontier_points": 7
+        },
+        {
+          "algorithm": "frontier_adaptive",
+          "median_ns": 70785,
+          "sample_ns": [
+            71151,
+            70879,
+            70075,
+            69651,
+            69487,
+            70433,
+            71200,
+            70785,
+            70721,
+            70793,
+            73468
+          ],
+          "frontier_points": 7
+        }
+      ]
+    }
+  ],
+  "review": "独立AI評価は未実施。総当たりオラクルは同じリポジトリ内の別実装。",
+  "limitations": "アーカイブ順は実際の設計探索の到着順を表さない。2つの工程の面積と周期を組にした。小規模入力のローカル計時であり、EDA実運用の高速化を示さない。",
+  "decision": "事前の1.1倍退行上限を超えたため公開候補を保留。該当条件: sky130hd:archive_member_order, sky130hd:seeded_shuffle",
+  "score": null,
+  "publish_candidate": false,
+  "regression_failures": [
+    "sky130hd:archive_member_order",
+    "sky130hd:seeded_shuffle"
+  ],
+  "hold_run_id": "8716ac3590894a92ac74c1ab9d711321",
+  "source": {
+    "url": "https://raw.githubusercontent.com/ieee-ceda-datc/datc-rdf-Metrics4ML/86a603b558d5aeb4ce80788aadd5fc5723ad81f4/experiments/asap7_sky130hd__ibex_core__util_versus_place_density_v2.1.2/metrics/metrics.tar.gz",
+    "commit": "86a603b558d5aeb4ce80788aadd5fc5723ad81f4",
+    "sha256": "59fa0cccf057ba0e9929e2ccd9e26a17b3c701bf09d6f55ac3875a9fca203eeb",
+    "license": "BSD-3-Clause",
+    "area_metric": "finish.design__instance__area",
+    "period_metric": "globalroute.timing__clock__period"
+  },
+  "parent_run_id": "8716ac3590894a92ac74c1ab9d711321",
+  "environment": {
+    "python": "3.13.3",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "machine": "arm64"
+  }
+}
