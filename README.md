@@ -43,6 +43,7 @@ python3 -m experiments.metrics4ml_validation work/external/metrics-v212.tar.gz
 ## 2026-12-01の追加改善
 
 退行条件を改善するため、評価方法と1.1倍の上限を実装前に固定しました。最初の[面積サンプル分岐](reports/unique-guard-validation-2026-12-01.md)は `N=500 unique_shuffled` で基準比1.13倍となり保留。次の[長さ分岐](reports/size-guard-validation-2026-12-01.md)は初回14条件で上限内でしたが、[同条件の再計測](reports/size-guard-replay-2026-12-01.md)では2条件で上限超過となりました。また `N=500 high_dup_unsorted` で旧候補の速度改善を失います。全計時試料をJSONに残し、再計測可能なスクリプトも公開します。長さ分岐は退行の再発と独立AI評価未実施のため保留です。実運用の性能と需要も未確認です。
+この追加改善の顛末は [noteの記事](https://note.com/ai_izon/n/nb20b1f408e0b) にも公開しています。
 
 ## 実験方針の更新
 
