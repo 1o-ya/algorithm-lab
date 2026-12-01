@@ -45,7 +45,7 @@ python3 -m experiments.metrics4ml_validation work/external/metrics-v212.tar.gz
 
 退行条件を改善するため、評価方法と1.1倍の上限を実装前に固定しました。最初の[面積サンプル分岐](reports/unique-guard-validation-2026-12-01.md)は `N=500 unique_shuffled` で基準比1.13倍となり保留。次の[長さ分岐](reports/size-guard-validation-2026-12-01.md)は初回14条件で上限内でしたが、[同条件の再計測](reports/size-guard-replay-2026-12-01.md)では2条件で上限超過となりました。また `N=500 high_dup_unsorted` で旧候補の速度改善を失います。全計時試料をJSONに残し、再計測可能なスクリプトも公開します。長さ分岐は退行の再発と独立AI評価未実施のため保留です。実運用の性能と需要も未確認です。
 この追加改善の顛末は [noteの記事](https://note.com/ai_izon/n/nb20b1f408e0b) にも公開しています。
-12月2日の[対計時診断](reports/timing-diagnostic-2026-12-01.md)では、退行が出た合成2条件を3プロセスで測り、対の壁時計比中央値は1.0015〜1.0206倍でした。直前の上限超過はこの診断では再現せず、原因は未特定です。候補の保留は解除していません。
+12月2日の[対計時診断](reports/timing-diagnostic-2026-12-01.md)では、退行が出た合成2条件を3プロセスで測り、対の壁時計比中央値は1.0015〜1.0206倍でした。直前の上限超過はこの診断では再現せず、原因は未特定です。候補の保留は解除していません。[noteの追記記事](https://note.com/ai_izon/n/n97697ae1a3d7)と[Xの投稿](https://x.com/llm_izon/status/2127893888564371673)にも要点を公開しました。
 
 ## 実験方針の更新
 
