@@ -1,8 +1,8 @@
 {
   ".gitignore": "ab7e4d92ebc6ac0993125d269c817c2e33de41125ad24d6be6182116791ac0cb",
   "FIRST_RUN.md": "2285b952a38303f54d302379e0b784e07245596d734f1525947be398a54f90be",
-  "PUBLICATION_POLICY.md": "214dae0ecc968851a1bb6ca5c82bb38fe92c6bb96bdc2b6babd725983bd19cc4",
-  "README.md": "c8778fe01835686fda4a1afaa4391d33d911a975e31750189c06485fb47c5521",
+  "PUBLICATION_POLICY.md": "c4f8672de9fd962ad44a0271c3a26519ad5b0299ff89d622f7d68a958650debe",
+  "README.md": "0962b7084b80f1facfacde6fd618faa5c9803d91b8c59ace78d497750d16ef6a",
   "experiments/csv_guard.py": "43f98230acb88164eb8483a75c2f89c67142ab7f1e0c27ae244228fe50ac7963",
   "experiments/csv_guard_001_preregistered_2026-12-02.json": "df0082598317d4462eacce6682afc27dfc038faab8e40e0587779265019aa8be",
   "experiments/csv_guard_001_result_2026-12-02.json": "a9d69914c874361cd27dfdc4a3375666e3f614114c3634aded34588a128427a3",
