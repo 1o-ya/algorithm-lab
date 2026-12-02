@@ -1,0 +1,51 @@
+{
+  "id": "csv_guard_001",
+  "registered_at_jst": "2026-12-02",
+  "purpose": "既存の9800円CSV列変換受託向け単一ファイル納品テンプレートを検証する。汎用商品の需要検証ではない。",
+  "evidence": {
+    "offer": "https://note.com/ai_izon/n/n8935eddf13d8",
+    "problem": "https://github.com/pola-rs/polars/issues/23302",
+    "csv_reference": "https://docs.python.org/3.12/library/csv.html",
+    "market_review": "汎用有料版は独立評価52/100で見送り。受注・購入・売上は未確認。"
+  },
+  "implementation_contract": {
+    "runtime": "Python 3.12 standard library, one .py file with embedded customer-specific column contract",
+    "input": "UTF-8 or leading UTF-8 BOM, comma-delimited CSV with a header; input byte limit fixed in embedded contract",
+    "column_rules": "Exact header names or explicitly approved aliases only; exact required output order; no automatic trimming, case conversion, inferred mapping, dropping, or addition",
+    "failure": "Reject empty or duplicate headers, missing/extra columns, multiple aliases matching one output, row-width mismatch, malformed CSV, invalid UTF-8, oversize input, and invalid embedded contract",
+    "output": "Preserve every logical data cell as text and the data-row count; CSV quoting may normalize; publish only after full validation; never overwrite an existing destination",
+    "formula_policy": "Do not claim spreadsheet-safe output; formula-like content is not modified. The delivery instructions must warn against opening untrusted CSV in spreadsheet software."
+  },
+  "fixed_cases": [
+    {
+      "name": "reorder_and_alias",
+      "input_header": ["created", "customer_id", "amount_yen"],
+      "input_rows": [["2026-12-02", "C-01", "1200"]],
+      "approved_mapping": {"id": ["customer_id"], "amount": ["amount_yen"], "date": ["created"]},
+      "expected_header": ["id", "amount", "date"],
+      "expected_rows": [["C-01", "1200", "2026-12-02"]]
+    },
+    {
+      "name": "missing_middle_column_holdout",
+      "input_header": ["customer_id", "created"],
+      "input_rows": [["C-02", "2026-12-02"]],
+      "approved_mapping": {"id": ["customer_id"], "amount": ["amount_yen"], "date": ["created"]},
+      "expected": "reject_missing_column_and_no_output"
+    },
+    {
+      "name": "adversarial_rejects",
+      "expected": ["duplicate_header", "unknown_header", "ambiguous_alias", "short_row", "long_row", "unclosed_quote", "invalid_utf8", "oversize_input", "existing_destination"]
+    },
+    {
+      "name": "text_preservation",
+      "expected": ["leading_bom_accepted", "quoted_comma_preserved", "embedded_newline_preserved", "header_only_zero_rows"]
+    }
+  ],
+  "acceptance": {
+    "accepted_cases": "100% exact logical header, cell, and row-count match",
+    "rejected_cases": "0 erroneous acceptances, 0 output files left behind",
+    "existing_destination": "Original bytes unchanged",
+    "oracle": "Literal expected tuples and rejection codes defined before implementation; no expected values derived from converter output"
+  },
+  "release_gate": "Technical pass authorizes a public research report and template source only; paid-product claim requires a qualified inquiry or paid pilot and a new independent commercial review."
+}

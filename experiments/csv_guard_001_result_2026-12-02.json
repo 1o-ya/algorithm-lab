@@ -1,0 +1,43 @@
+{
+  "topic": "CSV列変換の受託納品テンプレート001",
+  "demand": "列欠落による誤配置はPolars公開issueで確認できる。ただし既存9,800円の募集に受注・購入・売上の証拠はない。汎用有料商品の独立評価は52/100で60点基準未満。",
+  "hypothesis": "合意済みの列対応だけを使う単一ファイルの変換器なら、列欠落時の位置ずれを出力前に止め、正常入力の論理セルを保持できる。",
+  "development": "Python 3.12標準ライブラリのみで埋込列契約、厳格なヘッダー・行幅検証、全件検証後の既存ファイル非上書き出力を実装。独立レビューで見つけた長いセルの誤拒否を修正。",
+  "attempts": [
+    {
+      "phase": "preregistration",
+      "contract": "experiments/csv_guard_001_preregistered_2026-12-02.json",
+      "git_commit": "7bd5ec2"
+    },
+    {
+      "phase": "fixed_cases",
+      "status": "pass",
+      "scope": "列順・明示別名・BOM・引用カンマ・セル内改行・ヘッダーのみ・中間列欠損・重複/余剰/曖昧列・短長行・未閉引用・不正UTF-8・サイズ超過・既存出力非上書き",
+      "invalid_samples": "中間列欠損と異常系は拒否として記録し、正常変換の件数に算入しない"
+    },
+    {
+      "phase": "initial_independent_review",
+      "status": "found_defect",
+      "finding": "Python csv.field_size_limitの既定値131072により、16MiB入力上限内の20万文字セルを誤拒否"
+    },
+    {
+      "phase": "revision",
+      "status": "pass",
+      "change": "解析中だけfield_size_limitを契約の入力バイト上限まで拡大し、成功時・例外時とも復元。20万文字セルの回帰テストを追加"
+    },
+    {
+      "phase": "tests",
+      "python_3_12_csv_tests": "11 passed",
+      "python_3_13_full_suite": "61 passed",
+      "python_3_12_full_suite": "既存X投稿テストの任意依存python-dotenvがこの環境にないため1件import error"
+    }
+  ],
+  "review": "実装担当とは別のコードレビュー担当が再レビューしてPASS。入力の全件検証、出力の非上書き、セル値を含まないCLI記録、50行以内の関数を確認。",
+  "limitations": "合成CSVとローカル試験のみ。実顧客データ・受注・売上は未確認。csv.reader(strict=True)が許容する裸の引用符は受理され得る。式らしいセル内容を変更せず、表計算ソフトでの安全を保証しない。Python 3.12全テストは既存X任意依存不足で未完了。",
+  "decision": "既存9,800円の個別受託向け納品テンプレートとして保持。汎用有料商品への拡張は保留し、有資格の問い合わせまたは有料案件を確認後に需要を再評価する。",
+  "score": null,
+  "publish_candidate": false,
+  "commercial_score": 52,
+  "commercial_threshold": 60,
+  "technical_status": "preregistered_cases_passed_after_review_fix"
+}
